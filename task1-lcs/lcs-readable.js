@@ -56,4 +56,8 @@ function lcs(words) {
     return ''
 }
 
+
+// get command-line arguments, exlcuding the node.js
+// executable path and the script path
+// pass the resulting array to lcs() and print the result
 console.log(lcs(process.argv.slice(2)))
