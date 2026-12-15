@@ -1,0 +1,309 @@
+Speaker 1: Okay. Do you hear me?
+Speaker 1:  Okay, great. So, today—uh, today's topic is related to coding conventions, coding guidelines, coding style, whatever.
+Speaker 1:  There are different names for that, and the most important part—uh, the most—well, it's not "part" per se, it's the reason because we talk about that. It's as I said yesterday, it's probably the most underappreciated topic for young players, and it's a really important topic.
+Speaker 1:  So let's try to, well, understand what is—what is a good code. So what—how code can be good or bad, what does it even mean?
+Speaker 1:  And I propose you to think of, well, it's a stupid phrasing, obviously, but let's say, "some ugly-looking code helps people," right? It's some kind of healthcare application, or elder care, remote aiding solution, or something.
+Speaker 1:  I don't know. Is it good?
+Speaker 1:  Or is it bad because it's ugly, non-readable, hard to maintain, contains a lot of defects, etc., etc.? And obviously it's a very naive question, but I believe we should be really, really careful when we try to use such, well, emotion-loaded—if you want—words like "bad" or "good" in the relation of something very, well, what you can blame, right?
+Speaker 1:  Because, well, there is no responsibility in code itself. The person who created this code is responsible for that, right?
+Speaker 1:  And even so, it's very tempting to say that this is good, this is bad, this is nice, this is elegant, or whatever, right? And I want you to ponder—and well, most of you definitely saw this piece of code before.
+Speaker 1:  Do you see—well, a few lines, a few lines of code?
+Speaker 1:  Yes, and—actually, let me start again. Well, I can do it better, definitely, but not much.
+Speaker 1:  Okay. So what do you think about that?
+Speaker 1:  Is it good? Is it bad?
+Speaker 1:  What's your opinion about this function? And I ask you to write me one word.
+Speaker 1:  Like, "This function is..." and some characteristic. Well, you can say "bad," or you can say "good," or you can use "This function is..."
+Speaker 1:  This is a—describe this function from, let's say, from the point of view of quality, if you want. Okay?
+Speaker 1:  Don't be shy. You won't be punished.
+Speaker 1:  Not readable. Okay.
+Speaker 2:  Раз, раз, два.
+Speaker 1:  It's very—it's very, you know, only reckless. Okay? Reckless.
+Speaker 1:  Bad. Okay.
+Speaker 2:  Hello, can you hear me?
+Speaker 1:  Reckless. It's very interesting. It's—it's the first time.
+Speaker 2:  I can hear you.
+Speaker 1:  A student answers reckless for that function. Okay. Unclear, non-readable, reckless, whatever does that mean?
+Speaker 2:  You need it to do tomorrow.
+Speaker 1:  Bad. And the problem, obviously, is that you know, you think that there are some beauty ideals of quality ideals in the vacuum. There is some—I don't know—perfect image, perfect object in the—in the—I don't know—in the sky or somewhere, like in Platonic way, like, you know, perfect in the perfect world, perfect function.
+Speaker 1:  And you can try to, you know, to approximate that, and you can do better or worse. Like, but it makes no sense.
+Speaker 1:  First of all, this function, well, it's great, it's beautiful, it—well, it revolutionized—if you know the—well, the world, it's probably—it's not so—well, but it—well, no, it was pretty big a thing, if you want, because it was one of—breaking point when we became very, very, very, very interested in floating-point arithmetics instead of integer arithmetics, because—
+Speaker 2:  I think that it's—
+Speaker 1:  Well, obviously it's not the only reason, because a lot of people wanted to know to work with computer-aided design solutions, with spreadsheets, yada, yada, yada. But in gaming, generally, before that, calculations were performed on integers, or on fixed-point representation of real values, not with floating point.
+Speaker 1:  Because, well, floating-point calculation—it's—this is—this function calculates the inverse of square root of 32-bit floating-point number. And, well, it's amazing because it calculates minus half power of a number without even division.
+Speaker 1:  It's extremely fast. It uses only pointer arithmetics, subtractions, some—well, shifts, and multiplication, and that's it, without even division.
+Speaker 1:  And this function was written by John Carmack for Quake III, and in 3D applications like Quake, you often need to operate vectors. For geometry, for lighting, whatever.
+Speaker 1:  And very often you need to have your vectors to be of unit lengths, normalized is the term, right? And to normalize a vector, you should divide its components by—well, by its length.
+Speaker 1:  So it—which is the same, you can multiply by the inverse of square root of sum of vector components squared.
+Speaker 1:  So you easily can calculate x squared, y squared, z squared, and sum z values, and then use this function. So it's a very important thing for—well, for calculation, for geometry, for lighting, shading, whatever, right?
+Speaker 1:  And yes, you can say it has some strange comments, it has some short variable names, not bad per se, but short—well, yes.
+Speaker 1:  It's unclear, yes. It's confusing, yes, but again, it solves the problem at hand much better than everybody thinks was possible at that time.
+Speaker 1:  So it's not as disruptive like when Carmack created smooth scrolling on PC, which, again, nobody even thinks that it's possible because, well, the whole businesses of game consoles was built on that. That's a specific hardware, do that, and stupid desktop computers, PCs, can do this, etc., etc.
+Speaker 1:  But he did that in 2D, and it was a revolution. It makes, well, gaming on PC, well, a thing.
+Speaker 1:  And, well, it's probably a less important thing, but again, it's great, right? And I have to make a few notes, obviously, because the first one is about time.
+Speaker 1:  Because today you can do a lot of floating-point operation on CPU or GPU, of course, very, very quickly. So this function was much more useful in—well, it was published in 1998, but I believe it can be written a year before, probably 1997, something like this, but it's not important.
+Speaker 1:  However, even today we have some applications for where we can't—we don't have possibility to perform a lot of computation.
+Speaker 1:  And obviously hardware is very expensive today. It's very, very, very—well, critical for real—well, development when you just—you buy resources in cloud, but you have to think how much—well, you—stupid things you will do because, well, there is limit, because, again, it's costly, right?
+Speaker 1:  And anyway, we have applications when we have to use some low-power, very limited microcontrollers. For example, if you want to gather data from some remote location in some kind of Arctic icy environment, or deep, deep, deep forest of Canada, and you need to gather a lot of data, and you want your—well, devices that collect this data, well, to be powered from battery, because you don't have a power socket, you just plug in and to run Raspberry Pi or something like this, because, well, it's impossible.
+Speaker 1:  So you want to, you know, to power your things from battery, and ideally you want to be able to make it work for years, not for hours, right? So you need small, lightweight, cheap.
+Speaker 1:  Which is very important if you want to have thousands or tens of thousands of devices. And you need devices which use very, very low current.
+Speaker 1:  So you cannot have—well, you know, you cannot say, "Well, I just run Python on that," and that's it. So today it's also the same.
+Speaker 1:  Obviously it's not so important when you talk about web development. However, web development is also the big beast, if you want, because today in modern browser you can access Bluetooth, and you can use Bluetooth to, you know, to gather data from some sensors people use on their body, you know, to measure—well, I don't know—to measure pressure, blood sugar, or whatever, right?
+Speaker 1:  So you want to connect with this device, and this device also should be programmed, and you need to invent some things to make it, well, efficient, yada, yada, yada. So yes, you write code in the browser, but it doesn't mean that you never, never think of some kind of, well, how much operation you can perform to get whatever you need, right?
+Speaker 1:  But yes, obviously, it's an outdated example, so I won't push it further and try to prove you that you have to, you know, to continue to write optimized code this way, and etc., etc.
+Speaker 1:  It was an example, right? But can you propose what characteristics, what metrics, what qualities of code are good?
+Speaker 1:  So what should we look? As a rule, as a general rule, that code should be this or that.
+Speaker 1:  So I argue, in this example, that the most important thing was performance, but it's for this case. Can you propose some kind of universal ideas?
+Speaker 1:  The code should be this, or code should be that. So my function should be—my code should be—etc.
+Speaker 1:  Propose something.
+Speaker 1:  Please.
+Speaker 1:  Readable. Okay.
+Speaker 1:  Code should be readable. Solid.
+Speaker 1:  Readable. Okay.
+Speaker 1:  Efficient. Okay.
+Speaker 1:  Good examples. Efficient.
+Speaker 1:  Okay. Scalable.
+Speaker 1:  Okay. Let's—let's maintainable, flexible.
+Speaker 1:  Okay.
+Speaker 1:  Model. Okay.
+Speaker 1:  So let's—I don't have time to, you know, to spend on everything, but let's talk about a few—the first and the second. So code should be readable, right?
+Speaker 1:  But imagine a situation when you work on some product, and you are really, really interested in protecting your intellectual property.
+Speaker 1:  And let's say you want to implement some innovative solution that allows users to, you know, to turn their microphones and to record some sounds around them, and process them, and to find who is singing, what's playing, what's title of this song, what's album, who's publisher, etc., etc., right?
+Speaker 1:  And you kind of want to use your browser, because, well, everybody has browser. It's obviously if you grant access to a microphone, you can use a browser solution.
+Speaker 1:  So you probably have in plans to implement some kind of, well, native applications for phones or something like this, because obviously it's the most useful. But okay, let's say browser.
+Speaker 1:  It's just an example. It's not important exact content.
+Speaker 1:  But the idea is that you have to provide clients with your code, with your implementation, right? So you actually give away—I'm sorry, you give away your code.
+Speaker 1:  So in case of browser, you give away JavaScript, well, as it is. And if you're really afraid of somebody who still will be able, you know, to steal your code, you kind of want to protect it, right?
+Speaker 1:  And it contradicts with readability.
+Speaker 1:  Because you want to make your code unreadable, as unreadable as possible, because you want to make reverse engineering of your solution as expensive as possible. So your goal is maximum as unreadable as code as possible.
+Speaker 1:  So in this case, in this example, code readability is a bad thing. Obviously you can say, "Well, well, well, well."
+Speaker 1:  Okay, so we will use some kind of obfuscation, if it's a technical term for that, but we will create very readable, very understandable model or code which is easy to understand, and then we obfuscate it. Good idea.
+Speaker 1:  But again, my statement is still correct. So you make your code unreadable.
+Speaker 1:  And what about automatic tools? Obviously, the more automatic procedure you use, the easier it is to reverse it.
+Speaker 1:  So to make it really hard to reverse engineer, you have to use your, well, ingenuity to, you know, to make it—to make it—to make it complicated as possible. I will give several examples later in the practice channel with code which can be written using one single operation.
+Speaker 1:  So you use your brains to make it really hard to decipher, to reconstruct, to reverse engineer. And obviously you can apply several obfuscation procedures on top of that to make it even harder, right?
+Speaker 1:  But again, it's about requirements. In some case you have to make your code unreadable.
+Speaker 1:  And another example, right, if you talk about code efficient, it's also what's efficient. So should you always try to make your code as fast as possible?
+Speaker 1:  No, you're not. In some cases you are forced to make your code run in a fixed time.
+Speaker 1:  Imagine that you process some user data. There are vulnerabilities in software based on measuring processing time.
+Speaker 1:  So if your function related, I don't know, for example, hash function runs differently for different data, you can analyze time, how long your requests are processed, to get information about the data itself, right?
+Speaker 1:  And in some cases you are forced to make, okay, I cannot—it will be a vulnerability if in case of short string I can do processing very quickly to return my result right away. No, I will wait some fixed time to make the processing of short strings and long strings equal in time, right?
+Speaker 1:  This is an example. It's not invented.
+Speaker 1:  There are cases when it's necessary. So efficient?
+Speaker 1:  No, not always. Sometimes you may, well, you think how to—obviously it's okay to make everything as fast as possible, right?
+Speaker 1:  But in some cases you will kind of slow down your fast branches to make them equals to your slow branches, right? I hope you understand what I mean.
+Speaker 1:  Can you give some other example? Maybe there is something very, very, very universal thing that cannot be broken never, ever, ever.
+Speaker 1:  If you try to think of it, I believe you will definitely get to the single working criterion for quality.
+Speaker 1:  The code is good if and only if it meets requirements. Sometimes the most important requirements is speed, performance.
+Speaker 1:  Sometimes it's scalability, which is absolutely separate from raw performance. In some cases it's robustness.
+Speaker 1:  Sometimes it's availability, etc., etc. Sometimes it's security when you do additional checks, additional external monitoring, try to, you know, to track if there is some kind of intrusion or something like this, right?
+Speaker 1:  Sometimes you embed code which complicates something, makes it less, well, easy to understand or something, I don't know, but it allows you, you know, to track what's happening more, let's say, easier or whatever. So only requirements can define, can determine if any given piece of code is good or bad.
+Speaker 1:  And as a very important note, I have to stress that any experienced engineer can find problems and mistakes in any piece of code you wrote if this engineer can invent requirements. There is no ideal code; we do this way and that's great.
+Speaker 1:  And unfortunately, a lot of young players think that they just have to learn good things and don't do bad things, and that's it, that's kind of skills, and, well, it's not that way, because there is no universally great, good, nice things which works in every case. And usually, if there is absolutely, totally something that will work ideally for every possible project, for every possible case, it's kind of part of the framework, right?
+Speaker 1:  So again, the need for a real person, real engineer is kind of the role is not important in such cases. Usually, the most interesting work is the work when you need to, well, to combine something, right, to invent something, to do not something not trivial.
+Speaker 1:  There are no absolute rules, well, except my rules.
+Speaker 1:  But I will give you several heuristics next week.
+Speaker 1:  But again, you have to understand that the idea that only requirements can define whether this is good or bad, well, there is no exceptions from this idea. Because magic values are bad.
+Speaker 1:  It's a standard name for hard-coded literals in your code. And generally, they're bad.
+Speaker 1:  They're bad from a maintenance point of view. Usually, they're bad from a security point of view, because one of the most important problems when some naive person hard-code some keys or passwords or email addresses or whatever in the code and push them into repositories or whatever, right?
+Speaker 1:  But from a performance point of view, magic values can be really good, because sometimes it's better, you know, to get values right away and to reference them from some other place. So if you can compile it right in here, it can be good from a performance point of view.
+Speaker 1:  Again, there is a single rule, and you have to write your code in accordance with your requirements. But it's not very useful, isn't it?
+Speaker 1:  So it would be easy to say, but it's not exactly helpful.
+Speaker 1:  So in reality, on real-life projects, there is no binary, again, yes or no answers to questions.
+Speaker 1:  For example, requirements, they are not uniformly distributed. So from one point of view, yes, only requirements can define what is needed, how code should be refactored, modified, what criteria you use for, well, optimization if you want.
+Speaker 1:  But again, it can be slowing down something or making something less understandable, etc. But these cases are pretty rare in the majority of cases.
+Speaker 1:  And you have to understand that statistics, it's very difficult to collect this.
+Speaker 1:  So I cannot say in 99% or 95% of projects, usually, often, but not always, the most important requirement is to minimize cost of maintenance. And it's, well, because, well, because a lot of things can be measured in money, in budget.
+Speaker 1:  And code maintenance, I don't mean some kind of support personnel. Maintenance is the most wide sense, like, you know, fixing defects, integrating some kind of new components into your application, implementing new functionality, new version of your application, migrating to a new version of, well, platform language, operating system, operation system of virtual machine, whatever, right?
+Speaker 1:  So why it's important? Because, well, cost of programmer job is pretty high.
+Speaker 1:  And, well, cost of the job related to reverse engineering or working with legacy code is, well, it's really high. And in most cases, you have to think of how to write.
+Speaker 1:  You're forced to write code that's easy to maintain, easy to read, easy to extend, easy to optimize, whatever, just for the sake of possibility to change requirement tomorrow, some requirements tomorrow. Because again, when you're working on some project, you don't have the total understanding from the very beginning.
+Speaker 1:  It's never the case. Because if there was such a possibility, you know, you can type the whole solution right away.
+Speaker 1:  But you just don't know everything, because you don't know all problems you will face. You don't know all the limitations.
+Speaker 1:  You will get some feedback from real users, but real users can provide you feedback only you created something, right? So it means that when you work on some project, you increase your understanding of the requirements, of real requirements, the final, if you want, perfect state of the requirement, of the ideally finished, polished working solution.
+Speaker 1:  So you became better and better at that. And it means that there are changes in the requirements.
+Speaker 1:  And if your code can be adapted easily, you don't need to spend a lot of effort debugging, trying to find the place, what should be changed, where it's on different places, etc., etc.
+Speaker 1:  So only in this case we can say, well, by default, because in most of the cases, in the majority of projects, if you want, if 95% of possible futures, it will be the most cost-effective solution, you know, and in this case we can aim to write easy to maintain, easy to extend, easy to read, whatever.
+Speaker 1:  So it's possible that sometimes you will be forced to uglify your code or optimize your code from a performance point of view, from a size point of view of code, because when you have to put your code on some, because there are, again, microcontrollers that can run JavaScript, there are microcontrollers that can run Python. So sometimes you need to actually optimize code.
+Speaker 1:  When you push your code into users' browsers, it's modern application, they're notoriously huge. They're slow because of that, right?
+Speaker 1:  And it doesn't mean that everybody is happy with that, because everybody likes, well, when the application is fast, response very quickly, etc., etc. So in many cases, you will optimize.
+Speaker 1:  It's like code size, bundle size. You will optimize some other performance characteristic, response time, because nobody will wait several seconds just to, you know, to update pages or something like this.
+Speaker 1:  Again, sometimes you will be forced to write not very good code, but usually you kind of by default assume to produce code which is, well, again, readable, understandable, etc., etc. And based on this, we may say that we have to learn how to write code to produce code which is easy to read, easy to extend, different names can be used, how.
+Speaker 1:  And to understand what can be done, you have to understand what is the major source of the complication. And for many years, I told that the major source of complication is, well, lies in engineers.
+Speaker 1:  Engineers are the major sources of the complication. Today, I have to note that very often it's not the case, and very often AI is a source of unnecessary complication, because notoriously AI produces a lot of generates.
+Speaker 1:  If you want, modern AI tools are created to generate code, not to reuse code you already have in your project, not to reuse code from standard libraries, whatever.
+Speaker 1:  And we will talk about it, probably.
+Speaker 1:  I don't promise, but maybe. But what can be done, right, with people, let's say, because, well, let's leave robots for today out of the discussion.
+Speaker 1:  We have to make some kind of, well, rules, guidelines, guides, if you want, which helps us, some kind of guideline which helps us to write code the way like it was written by a single person, right?
+Speaker 1:  Because each engineer has own beauty ideals, own habits, own, well, some ideas about what's good, etc., etc. And different engineers with different skills obviously can create a mess, changing then back, fighting over whether you should use this or that, etc., etc.
+Speaker 1:  So all projects usually assume using some kind of guidelines.
+Speaker 1:  And there are some basic rules, totally universal. I won't spend time talking about things specific for C# or JavaScript.
+Speaker 1:  We will talk specifically about C# tomorrow. It will be technical, well, let's say a few technical topics about C# tomorrow.
+Speaker 1:  But today, very basic rules, very basic ideas which are totally universal, right?
+Speaker 1:  And the first, well, let's talk about guideline violations, because once there are rules, there are violations, right? And I can make three notes about violations.
+Speaker 1:  The first one, you have to be absolutely sure why you are trying to make some kind of exemption from, well, from guidelines, why you have to, why you try to, why do you try to violate guidelines.
+Speaker 1:  It shouldn't be, well, just because, right? If you can make your code more expressive, more understandable, you can and you should violate the rules.
+Speaker 1:  But this code, this should be more understandable, not by you, not understandable for you, but for, let's say, average engineer, average spherical programmer in the vacuum, right? And it's difficult to invent an example there, but just as an idea, imagine that you have some kind of legacy naming which you get from somewhere, and you think of, well, it violates our rules.
+Speaker 1:  It uses some kind of abbreviation or something. It uses wrong casing or something like this.
+Speaker 1:  And I should rename it, because rules. But it may be the case that this old legacy name is very well known in some area, in some, well, industry maybe, maybe in some, well, framework or something like this.
+Speaker 1:  It's legacy because, well, it's legacy. But it was used, and it was used a lot.
+Speaker 1:  And if it's easy to Google it, to search it by this name, which is improper from guidelines point of view, but it's better to be left as is, because, well, it's easy to find in the documentation what it means, how it works, examples of usage, etc., etc., right? So again, you shouldn't change, let's say, classical, canonical, or whatever name just because guidelines, because, again, you should be reasonable.
+Speaker 1:  If non-incorrect variant is highly recognizable by engineers, by Google search, well, you violate the rules. The second point, you have to encapsulate any guideline violations, because, for example, if you use some strange piece of IPI or legacy or something like this, it's a good idea not to spread it out all over your application, all over your project.
+Speaker 1:  Well, you use it in the place where it's necessary, but make some kind of wrapper around it, use some kind of design pattern like facade or something like this, to wrap around, to make easier external usage, make less, I'm sorry, make less, lower number of dependencies on this violation. It's a pretty important idea.
+Speaker 1:  And the last point, discuss.
+Speaker 1:  For young players, it may seem like something not really important, but one of the most important responsibilities of software engineer is nominalization, naming things.
+Speaker 1:  It's not some kind of philosophy or something like this. No.
+Speaker 1:  It's just a practical tool in object-oriented design.
+Speaker 1:  You kind of try to split your reality by pieces into some separate domains to control reality, to describe what's happening. So I will try, well, I'm not, well, let's the simple, very, very simple idea, right?
+Speaker 1:  I will think of something else later, but it's a simple idea. If you work with cars, right, and you implement your solution, let's say, for systems that analyzes traffic, your cars won't have wheels, right?
+Speaker 1:  Because it will be just some piece of box that takes some place on the road, and you analyze traffic, you analyze speed, number of cars moving in different directions, etc., etc. So you don't need to know about things inside of a car.
+Speaker 1:  It's just a box. So it doesn't mean that you, that's why, by the way, you can't, during some kind of technical interview, when you asked to provide object-oriented design of something, you shouldn't say, okay.
+Speaker 1:  It's a classical question for an interview, to ask a person to do object-oriented design of something. But the pitfall is that it's impossible.
+Speaker 1:  There is no ideal object-oriented design because, well, just because, no. If you have a store of, I don't know, parts for cars, it's possible that you won't use a car as an object.
+Speaker 1:  You will have some kind of wheels, tires, brakes, or whatever, and you will have some models and brands, whatever, but you won't have a car as an object, because if the shop doesn't sell cars at all, well, it's unnecessary, right? And vice versa, if you model traffic, you don't need wheels and tires or whatever, brakes on your car.
+Speaker 1:  You have some characteristic of, well, just of placement of this thing and some probably limit values of what is speed limit, what is possible acceleration or whatever, what is, well, distance a car can travel, yada, yada, yada, under this weather condition, etc. But there is no universal object-oriented model of a car which car has wheels and brakes or whatever.
+Speaker 1:  No. I hope you understand.
+Speaker 1:  So discuss, because, again, nominalization is a very important responsibility for an engineer.
+Speaker 1:  So discuss. Discuss your names, discuss chosen names, and especially if you violate some guideline when you, if you want to violate some guideline.
+Speaker 1:  So short summary, if you need to violate guidelines, be sure to think about average engineer or majority of engineers, encapsulate this violation, and third, discuss it with your colleagues. Okay.
+Speaker 1:  So now I can name just a few. Well, let's try to finish in 20 minutes maybe, maybe 25 or something like this, which is language agnostic, right, and can be applied for the majority of programming language, top-level programming, high-level, I'm sorry, high-level programming languages on the majority of, well, typical web projects or something like this.
+Speaker 1:  So the first rule, you shouldn't use letters specific for your alphabets. So you shouldn't use Polish-specific letters like L with stroke or some acute accents over Z.
+Speaker 1:  But if you speak Polish, you probably know the alphabet better than I do. You shouldn't use Chinese glyphs, some Bengali-specific letters, Georgian-specific letters, or whatever, right?
+Speaker 1:  It's not about language. It's about just you have to use English.
+Speaker 1:  Well, it's about language, but I don't, but, well, right now I'm talking about alphabet specifically, right? So your code can contain only 26 letters of Latin alphabet, English alphabet.
+Speaker 1:  It's the same. English uses Latin alphabet, right?
+Speaker 1:  So 26 letters of, 26 English letters in lowercase, 26 English letters in uppercase, digits, punctuation, mouth operators, parentheses, different kind of brackets, curly, square, whatever, whatever, and special symbols of your programming language, like ampersand, ectatrope, pipe, slash, backslash, backtick, or something like this. And obviously space and new line.
+Speaker 1:  And that's it. Literally, that's it.
+Speaker 1:  Nothing else. And it's very important, especially for a company like ours, because we have teams working in different locations, and it means that code you write today may be used tomorrow by, well, people in totally different country, people who don't speak your language, don't speak Bengali, don't speak Polish, don't speak Russian, don't speak Hindi, or whatever, right?
+Speaker 1:  So if your project is very local, and you know that today I work with my friend Mary or Peter or Ahmed, whatever, right, somebody will work with your code later.
+Speaker 1:  And it doesn't mean necessarily developers, right, because, for example, a few of our projects have passed Visa audit, and you have to believe me, Visa engineers are very, very unhappy to find some strange characters in the code. It's always look very, very suspicious.
+Speaker 1:  And there is another reason for this limitation, because even today, in 2027, I will say, because, well, it's not yet there yet, but let's hope we will live into another year, there is Unicode everywhere. Obviously, in most of production environments, you don't have sophisticated Unicode fonts that support all possible characters, because, well, just from stability point of view, nobody will allow you to install extended fonts on production servers.
+Speaker 1:  So limit yourself to English language. And it applies not only to variables and functions, but everything you put in the code.
+Speaker 1:  I ask you to remind me to talk next week, next probably Friday, I don't know, when we will talk, because tomorrow we will talk about C#, and we start next week talking about JavaScript, right, and then we talk about other technical things.
+Speaker 1:  And after that, I will have a meetup with you related to useful coding rules, heuristic, which pretty common, right, very useful.
+Speaker 1:  So please remind me to make a few notes about comments in the code, because I saw so freaking terrible things in submissions. People submitted solutions for puzzles and optional tasks, and it was so, so, so terrible.
+Speaker 1:  But back to the main topic. It applies.
+Speaker 1:  You have to use English language only, and it applies to everything in your code. So not only variables, not only method names, function names, but to comments, string literals, whatever you put in the code.
+Speaker 1:  Only 26 Latin letters should be used in the code. And your language cannot be properly expressed by, well, in Latin alphabet.
+Speaker 1:  That's okay. Mine can too, but it's reality.
+Speaker 1:  English has very complex digrams, like pH or something, because Latin is not enough to express all the sound in, well, in the regional languages of Britain and Ireland, right? So English people also suffer.
+Speaker 1:  So we use Latin alphabet in programming. It's okay.
+Speaker 1:  English is de facto standard in programming. So we have to deal with it, right?
+Speaker 1:  Do you have any questions about using English in your code?
+Speaker 1:  Maybe you have some. But can I write this or put this in my code?
+Speaker 1:  Is it okay? I'm sorry.
+Speaker 1:  Do you have some examples when you think that you need some language, not English language, in your code?
+Speaker 1:  Very often, students ask about, what if I need some kind of alpha button which has, I don't know, some kind of Georgian or German or Spanish or Portuguese text on it.
+Speaker 1:  And there are several answers to that. The answer number one is that there is no useful in real, well, application development, because obviously when you create something, well, like in your school, Hello World, you don't think about that.
+Speaker 1:  But in real, on real projects, you don't mix code and views. You separate.
+Speaker 1:  And the better the separation, well, the greater the separation, the better. It's a bad idea to mix logic and UI.
+Speaker 1:  It's just bad, because it becomes unmanageable difficult, unmanageable, way, way, way too entangled. Just big, just too complex.
+Speaker 1:  So the better the separation, well, the better. It's a universal rule.
+Speaker 1:  Absolutely. It doesn't, well, obviously there are the whole patterns, and so some, well, there is even frameworks which names but this pattern.
+Speaker 1:  But MVC, MMVM, MVP, all this just is about separation of presentation, of view, or whatever you have from logic, right? And this idea is very old, but it's very, very, very important.
+Speaker 1:  And another reason not to, you know, to hardcode your, whatever, Russian or Chinese or German, whatever, names, because the more successful your application, the more successful your project, the higher the probability that you will use multiple languages.
+Speaker 1:  So I saw it multiple times. So that's, for me, it's always, I'm laughing when I on a discovery, that's the earliest possible stage on discovery phase, or when we try to design something, when we work with business analysts, when we work with requirements, when somebody says, well, we definitely don't need to change this database, or we only need to support only this language.
+Speaker 1:  It's always laughable, because very, very high probability that you need to change something.
+Speaker 1:  That's why modularity is a great idea. So if we're speaking about languages, it means that you will be required to change German by something else.
+Speaker 1:  Again, you never do it by, well, ifs, right, of switches in the code. I hope you understand that.
+Speaker 1:  So you never put even, even if you mix presentation and code, which you should, and logic, presentation and logic together, which you should never do, but even if you do that, you all have to extract actual text which is shown to the user to separate places when you can translate them, right?
+Speaker 1:  So you shouldn't put non-English things in your code. And obviously, you shouldn't use transliteration, because again, people who don't speak Polish do not know what his tablica is, right?
+Speaker 1:  People who don't speak Russian do not know what is massive, right?
+Speaker 1:  So you shouldn't use transliteration in your code. You should never use transliteration.
+Speaker 1:  You should only use English language. Okay.
+Speaker 1:  And, well, okay, let's move on.
+Speaker 1:  So do not use transliteration. In some cases, you can use single letter for variable name, because, well, it's okay, we'll talk about it later, but you can use some English word or even phrase of several words for class fields, for variables that has a wide scope leave for a long time, etc.
+Speaker 1:  And of course, you have to use simple English words. You shouldn't try to use some very sophisticated trailblazing, way too complex, avant-garde words.
+Speaker 1:  You should use very simple English without, well, when you open your dictionary article, you select the first word or the shortest word, right? And of course, you don't use some complex grammar.
+Speaker 1:  You always use very simple, you don't use name of that, right?
+Speaker 1:  But, well, it's pretty difficult to talk about it. I will write about it separately.
+Speaker 1:  You shouldn't use name hiding.
+Speaker 1:  You should avoid identifiers which are used in the base class libraries, which are used in your framework. If you write some kind of word in your code, like list or something, people who read your code will automatically think of, you know, system.collections.generic.list.
+Speaker 1:  If we're speaking about JavaScript, something like collections.js collection.list, or something like this. So it shouldn't mislead readers of your code.
+Speaker 1:  If you need a simple list, use, well, use a standard list, right? But if you need something more advanced, well, name it accordingly, right?
+Speaker 1:  So if you try to work with some kind of probabilistic access to have your data quickly, well, name it accordingly. Again, don't lie to readers.
+Speaker 1:  Don't mislead readers. I believe the single possible place where name hiding is acceptable and even is expected, and when you try to initialize an object field in constructor or maybe factory method or something like this.
+Speaker 1:  So when you have, for example, let's say, class Person, and you define constructor with your argument, you obviously do something like this.
+Speaker 1:  So it's okay. Well, it's C#, but okay, you can obviously just for the name.
+Speaker 1:  Okay. In Ruby or Python, it will be self, right?
+Speaker 1:  And Rust. And it's okay.
+Speaker 1:  So you generally it's very recognizable.
+Speaker 1:  So you hide the name field with a method argument or constructor argument, sometimes because you use some kind of mutators, setters, right? It's okay.
+Speaker 1:  You use least qualifier to disambiguate them, and it's okay. It's very recognizable by engineers.
+Speaker 1:  But I think it's probably the only case where it's a good idea. And obviously, all your classes should be named with nouns, and all your methods should be named with verbs.
+Speaker 1:  Class is always an entity. It should be named with a noun or noun phrase.
+Speaker 1:  You can't well, you can, but you shouldn't call a class some Sent or something like this. And vice versa.
+Speaker 1:  Method is always an action. You shouldn't name methods with nouns.
+Speaker 1:  So if you create a method, you don't name it Sausage, right? You name it Lord Sausage, Sent Cat, Create Message, or whatever.
+Speaker 1:  So methods are verbs. Classes are nouns.
+Speaker 1:  Don't use names from base class libraries. And use several words if it's necessary.
+Speaker 1:  Okay. So, okay, I want to finish in five minutes, because, well, we will have a difficult topic tomorrow, and I need to check your submissions.
+Speaker 1:  So I need additional time. Okay.
+Speaker 1:  So just a few rules about putting your types in files.
+Speaker 1:  The first rule: every top-level type should be stored in a separate file. You don't put multiple classes in the same file.
+Speaker 1:  It's okay from, well, your language point of view, but it's a bad idea from managing everything. So you put separate types into separate files, and the names should correspond to the, well, to the type names should correspond to the file name.
+Speaker 1:  So generally, they should be the same, probably depending on the language. In some languages, you should lowercase file names, because, well, it's true to standard convention in some places.
+Speaker 1:  You use proper extension. Obviously, you use CS for C#, you use MJS or JS for JavaScript, you use TS for TypeScript, etc.
+Speaker 1:  And again, you may think it's not really important when you have five types, five classes, but on real projects, when you have hundreds, thousands, tens of thousands classes, it's really, really, really important, right? The second rule is related to folders and namespaces or packages, whatever models, whatever you have.
+Speaker 1:  In several languages like TypeScript, you, well, you automatically get that by putting your files into folders. But in C#, generally, you can use any namespace in any file, whatever you want.
+Speaker 1:  But again, it's a bad idea. You should properly nest your folders to correspond to the namespace.
+Speaker 1:  Again, it greatly simplifies navigation when you need to find something, when you need to change something, etc., etc. Every method, constructor, field, property, event, whatever you have in your types, in your classes, or interfaces, or what you have in your language, should be separated by an empty line.
+Speaker 1:  You shouldn't use multiple empty lines, but you have to use a single empty line. It really helps to read your code.
+Speaker 1:  And you should never put an empty line inside of the method, which is probably one of the freaking craziness of it's both very characteristic for YAML players and for AI-generated code. It's really a bad idea.
+Speaker 1:  We'll explain why exactly it's a bad idea next week. But in a few words, if you think that your code will benefit from kind of splitting things apart, you should split it.
+Speaker 1:  You should extract separate methods, separate functions. You must split it.
+Speaker 1:  And this is very first of all, it's a universal idea of component design, because you should have low coupling by high cohesion.
+Speaker 1:  So it means that separate components should have very loose connection between them, but inside of the component, you should have high cohesion. These components shouldn't, well, be I cannot think of English for it shouldn't be split apart by itself, right?
+Speaker 1:  It shouldn't break apart.
+Speaker 1:  So if your function, if your method, kind of splits into parts, it means you have to split it into separate methods, separate functions. And, well, the last idea for today, you well, it's not idea, but the rule: you should use spaces for indentation.
+Speaker 1:  And, well, it's again, it's a very simple rule.
+Speaker 1:  You should use four spaces and space, not a tabulation. And there are usually a few people who think that tabulations, by some unknown for me reason, are better, or that it's not important.
+Speaker 1:  It's important because, again, all everything I said before, probably except of naming, right, it's pretty it kind of you get it automatically if you set up everything properly. But you have to set up it properly.
+Speaker 1:  You have to understand what you're doing. But about indentation, it seems, well, but it's done automatically.
+Speaker 1:  What's the problem? The problem is when you use something inconsistently, and you have a commit history with when somebody fixes problems for you, with your commit code without proper formatting, you have always crazy changes.
+Speaker 1:  It's a noise. Don't do that.
+Speaker 1:  Do it properly right away.
+Speaker 1:  Okay. That's it for today.
+Speaker 1:  Do you have any questions?
+Speaker 1:  I get a question: what exactly is expected by January the 4th? And what's this date exactly, January the 4th?
+Speaker 1:  Why is the date exactly specified there?
+Speaker 1:  I'm not sure, because I will I will check the schedule.
+Speaker 1:  And the schedule says that January the 4th, course project well, it's a deadline for the tasks.
+Speaker 1:  So you I will stop accept task solutions on January the 4th. That's it.
+Speaker 1:  You will get requirements for the project on this date, and you will have four weeks to implement your project.
+Speaker 1:  So starting from January the 4th, I won't accept any solution for any task, optional, anything. I just don't have time in this starting from this period of time for that.
+Speaker 1:  No.
+Speaker 1:  Okay. Do you have questions related to related to today's topic?
+Speaker 1:  Well, so let's say you have well, I will answer this question next Friday. I'm not sure it's Friday or Thursday, but I remember it's next weekend, close, well, end of the week, because we will have several technical topics to discuss before that.
+Speaker 1:  So I will answer this question. The general idea is that if you need to put some kind of empty lines inside of method, it means that your method is way too large.
+Speaker 1:  It's way too huge.
+Speaker 1:  And what is okay for AI, because, well, for AI, it's not because computer can generate or parse 100 lines of a function without, well, breaking a sweat, right? But person can't.
+Speaker 1:  And we write code for people, mostly, today. Again, I don't know what about tomorrow, but today we create code for people.
+Speaker 1:  It runs on computers, but people work with code. But because, again, for computers, it's the same.
+Speaker 1:  So generally, you can have a compiled file and put it into AI. It's the same.
+Speaker 1:  Source code to compile, it's well, it's some it can analyze it anyway, right?
+Speaker 1:  Okay. But I will explain it in more detail, because I will spend at least, well, 20 minutes or half an hour for that next Friday, because it's really important.
+Speaker 1:  I mean, really. It's not just, you know, just some kind of crazy idea.
+Speaker 1:  It's I think if you can remember only one thing in two months, it should be that idea.
+Speaker 1:  Okay. Do you have questions?
+Speaker 1:  I'm not sure. I get so I post text summary in the chat channels.
+Speaker 1:  So I posted it yesterday, and I will post it today as well.
+Speaker 1:  Well, it's not one of the factors. It's the most important factor, obviously.
+Speaker 1:  It's not the only one, because, well, you have tasks, you have integrations of your project, you have your, well, optional tasks, general activity, and, well, helping other people in a positive way. Not just, well, sharing your solutions, but, well, helping people.
+Speaker 1:  Like, well, we expect you will work in the team helping people, because it's much more difficult, you know, to not do not to see other people as your competitors, but as your, well, as your comrades, as your, well, team members, when you that you have common goals, and you want to achieve results, good results for everybody, even if it means that for this given something, I don't know, this given model, function, achievement, or whatever, other person will get some kind of reward, right?
+Speaker 1:  But being helpful, being positive, and, well, understanding that you walk this road together, it's not so easy, but it's really important. But again, it's there are different I mean, so you get different nodes, grades, etc., but the project is the most important one, obviously, because, well, it's kind of no, you work individually on your project.
+Speaker 1:  Okay. Thank you.
+Speaker 1:  Thank you very much. I remind you that tomorrow we'll talk about the sharp.
+Speaker 1:  And, again, I invite the JavaScript group as well, if you want to learn something new, maybe some kind of approaches, or view things differently, because I very it's I especially want structure my talk about JavaScript and C# in a similar way. It's possible for me to do to operate on the same levels of abstractions and talk about JavaScript in the same key, but I will talk about a little bit a bit lower level about C# and a bit more high level about JavaScript.
+Speaker 1:  And I do it specifically for people who want to, you know, to get more. So you're invited anyway.
+Speaker 1:  I will talk specifically about C#, but, well, let's I hope it will help you to maybe understand something new, maybe to see, well, to get some useful, well, perspective. Okay.
+Speaker 1:  Thank you very much. Well, see you tomorrow.
+Speaker 1:  Bye. And by the way, please submit solutions, because you get four tasks already, and I believe you should, well, should be able to finish the first and the second task easily, because there are, well, almost well, there is no solution for the second task, because, well, it makes absolutely no total sense.
+Speaker 1:  But there is a solution for the first task. You can optimize it significantly.
+Speaker 1:  And there is a very detailed notes about the second task as well. So just study the main channel and submit submit your solutions.
+Speaker 1:  Well, currently, I live in Poland.
+Speaker 1:  I'm a citizen of Belarus, and right now I live in Poland.
+Speaker 1:  But it's not important, again, because, well, as I said yesterday, we operate globally.
+Speaker 1:  It creates a lot of problem in logistic, but it's very so if you will be hired, it's very probable you will work with people in on another side of Earth with time difference, 12 hours or something like this, because we have office in India and Bangladesh, and we have office in USA and Mexico City.
+Speaker 1:  So, well, obviously, it's a very big time difference. So okay.
+Speaker 1:  Thank you very much. Bye.
+Speaker 1:  If you have questions, you can submit them to me via direct messages in Discord or email.

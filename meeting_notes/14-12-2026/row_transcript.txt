@@ -1,0 +1,551 @@
+Pavel Lebedev: Do you hear me? If you do, please send something to me. Can you— can you send something to the chat so I can check?
+Pavel Lebedev:  Okay, chat... chat is accep- accessible. Okay, great.
+Pavel Lebedev:  So, um, my name is Pavel Lebedev. I'm the Chief Knowledge Officer of a transition company, and today we'll discuss some, uh, organizational topics.
+Pavel Lebedev:  So today: nothing about code, nothing about classes, functions, etc. Only about you, only about our company, our program, obviously.
+Pavel Lebedev:  And, well, the following 2 months we'll work on several important— for us, and I hope for you as well— tasks, and we will try to achieve several goals. And our first task, our first goal, is filtering you based on the account of your motivation, of your learning capability.
+Pavel Lebedev:  Because today it's, well, it's pretty— well, it's a strange, uh, strange world. Because generally speaking, we get so, so nice results for online tests.
+Pavel Lebedev:  So many people completed it with 100% results. And it's so funny when a person who gets such a— such a great result asks questions like, "I don't know how to solve this trivial task, I have no idea, can you— can you give me some guides or something?"
+Pavel Lebedev:  Well, it's understandable, obviously, because if you— if you pass some test and put it into ChatGPT or whatever— well, obviously— well, it makes no sense, but you can. So that's one of the reasons why we'll have much less people the next time, and the time after.
+Pavel Lebedev:  For example, next week, a much, much smaller amount of people will connect.
+Pavel Lebedev:  You will see. Because— well, because of that.
+Pavel Lebedev:  So we will try to filter you, obviously. And that's one of our— well, I cannot say it's the most important goal, somehow, to, you know, to filter— filter you.
+Pavel Lebedev:  But we obviously need to have some kind of, you know, threshold to filter out people we don't want to waste time with, obviously. And the second goal is somehow help you to learn, because I really, really don't believe in teaching or mentoring or whatever folk you call— call that.
+Pavel Lebedev:  In practical, in application. If you— if you're practical.
+Pavel Lebedev:  Application. In commercial software development.
+Pavel Lebedev:  In any programming, if you will, because it's an engineering activity and it's, obviously, it requires some theoretical knowledge, some, well, logic and math skills, if you want. But obviously, if you want to learn how to— how to program something, how to achieve some results, we— and I will talk about tomorrow about what good results are, right?
+Pavel Lebedev:  But I don't— don't want to talk about requirements today. But obviously, if you want to learn how to do that, you have to do that, right?
+Pavel Lebedev:  So we want to help you to learn basic ideas about programming, about software engineering processes, technological tools, libraries, basic ideas related to, you know, to authorization, authentication, hashing, random number generation, whatever. We will— we will have many, many things to do.
+Pavel Lebedev:  And you will have tasks, and you will implement. Well, the project we'll propose you to implement.
+Pavel Lebedev:  And you— some of you who will finish this program will— will really, really feel much more empowered. You will feel much more ready to— to perform real-life work.
+Pavel Lebedev:  And I'm pretty sure about that, because programs exist for many years. We started in— obviously, it changed over the years, but we changed— we changed languages, used frameworks, and many things have changed because we started as a small, very small group of 8 people in 2005.
+Pavel Lebedev:  So it was 21— 21 years ago, even a little bit more, almost 22 years. And today we have larger groups, and we operate in many, many countries.
+Pavel Lebedev:  So programs have changed. But in this format, it exists for a long time.
+Pavel Lebedev:  And I'm pretty sure that you can spend years wasting your time doing some tutorials and reading some books or whatever. Because if you don't apply what you— what— if you don't do something, you won't learn doing the thing.
+Pavel Lebedev:  So we want to force you to change, if you want, your view on problem solving in general. Because, well, unfortunately, the majority of recent students, current students, recent graduates, or whatever, are afraid to work with unfamiliar technology.
+Pavel Lebedev:  So today it usually works this way. So I didn't— I never saw this.
+Pavel Lebedev:  I didn't see this, well, library language, framework, whatever, before.
+Pavel Lebedev:  And I have some problems. So I will put this problem into Claude or whatever.
+Pavel Lebedev:  Gemini, ChatGPT, whatever.
+Pavel Lebedev:  It's not important what kind of— but you put it and, well, that's it. Look, it works.
+Pavel Lebedev:  It makes no sense from our point of view. Because you— first of all, you have to understand, we don't want to hire.
+Pavel Lebedev:  We don't need people who can only ask questions to AI. It makes no sense.
+Pavel Lebedev:  It's better to buy, you know, additional subscription, buy additional tokens, and that's it. And we know how to do it because, again, we— we have— well, we're a partner of Anthropic.
+Pavel Lebedev:  We have many, many— because to become such a partner, we need to pass certification. So we have many engineers who have passed— have certificates of Anthropic and can use tools, AI tools.
+Pavel Lebedev:  Yada, yada, yada. So there is no, well, problem with adaptation, if you know, to use something in our development processes, obviously.
+Pavel Lebedev:  But we need people who can add value. And today we still need people for that.
+Pavel Lebedev:  And I don't know about tomorrow, what will happen in 5 years or whatever. I don't know how the economy will change, how the world will change.
+Pavel Lebedev:  But generally, I don't know. Again, I don't know.
+Pavel Lebedev:  I want to— I don't want to even try to predict in a very uncertain environment, in a very quickly changing environment, something. But as for today, we don't need, well, you know, typists, right?
+Pavel Lebedev:  We need people who can add value, who can understand requirements, who can invent something, who can think of good solutions, right? And to— to— to find such people, we need to— to, well, to filter you, to help you to learn something, etc.
+Pavel Lebedev:  So today, the majority of you— and I don't mean every— personally every one of you, because, well, I— well, I don't know you yet, right? But based on my experience from previous groups, and there were a lot of groups, and groups before you, and before, before, and before.
+Pavel Lebedev:  So most of you, statistically speaking, are waiting for instructions. And very often step-by-step instructions.
+Pavel Lebedev:  And expect to be guided. And there is a very, very large gap.
+Pavel Lebedev:  Because if you wait for instruction and you don't get such instructions, and obviously you won't get, because, well, if you go to school, you get instructions.
+Pavel Lebedev:  I'm sure I see you put some questions, okay, about sound. Well, I can check my sound, but generally it works.
+Pavel Lebedev:  Well, I can check my— well, that's probably a few decibels more, but that's it. Well, let's try that.
+Pavel Lebedev:  But I think you have to check your settings.
+Pavel Lebedev:  So let's— let's continue. Because in reality, in real life, when you— not in university, not in your college, the school or whatever— you don't get instructions, right?
+Pavel Lebedev:  And it's crazy to assume that you will get some kind of step-by-step instructions, because you understand that if somebody created such instructions, it means it can be done with, again, with computers, with robots, with AI, right? You simply are excluded from this equation.
+Pavel Lebedev:  So your only application, possible application, where you can be hired to do the job, where there is no step-by-step instructions. I hope you understand that.
+Pavel Lebedev:  And it's— well, it's not unique, and it was— it worked this way, obviously, before AI, but today it's kind of very, very obvious. So if somebody can create an instruction which is enough to, you know, to achieve results, you don't need people to pay to implement this instruction.
+Pavel Lebedev:  Obviously, I'm speaking about, well, something inside of, you know, virtual reality, right? Because obviously, if you need to move heavy objects, you still need something.
+Pavel Lebedev:  People operate, well, machines or robots or whatever. So we— in reality, you don't spend several months or several semesters to learn a new programming language.
+Pavel Lebedev:  Or you don't spend, I don't know, 2 months to gain experience with a new library or whatever. You're going to start working with it right away, tomorrow.
+Pavel Lebedev:  So you work on the project, and you need to use something new. And you have to start doing it tomorrow.
+Pavel Lebedev:  There is no such— in real life, there is no such thing that I will, you know, spend some time learning something new. Well, do you need to, you know, to earn money today?
+Pavel Lebedev:  So you have to work today. And obviously, in engineering, in software engineering, you can't use something you learned many years ago and just repeat it year after year, because, again, it's impossible.
+Pavel Lebedev:  So there is no time for reading books and watching some tutorials or anything like this. You kind of, well, you research something very quickly.
+Pavel Lebedev:  I will use Google it, but, well, Google today is— well, it's not important, again. So you can— how you look for information, it's not really important.
+Pavel Lebedev:  It's okay to use any tool you— any tool available to find something you need. Very often, the best possible source is official documentation.
+Pavel Lebedev:  Very often it's the best source. The only possible— the only better thing to this is source code.
+Pavel Lebedev:  So if you need absolute, well, authority of how something works, you go to, you know, to source code. Of Node.js or your base class library in C# or whatever, and you look how it exactly implemented, right?
+Pavel Lebedev:  But more about it this Wednesday, right? So the day after tomorrow.
+Pavel Lebedev:  But again, you quickly research it. I will use Google it, but I don't specifically mean, well, asking Google or Google AI or typing search query.
+Pavel Lebedev:  Just Google in the most common sense. And use it.
+Pavel Lebedev:  And obviously, obviously, you will read some books. You will— because, again, I'm not talking about books.
+Pavel Lebedev:  I have books in my— well, I don't know. I'm not sure.
+Pavel Lebedev:  Let's try to focus. Focus.
+Pavel Lebedev:  Focus, please. Okay, so it— okay.
+Pavel Lebedev:  But this— you see that this is— this is books, right? Okay.
+Pavel Lebedev:  And believe me. Okay, but— but this is real.
+Pavel Lebedev:  Yes, okay. It's— we imagine.
+Pavel Lebedev:  Because anyway, the majority of today's books, they're not paper. So I have paper books on my desk, well, because I'm pretty chaotic and I— chaotic.
+Pavel Lebedev:  And I read multiple books in parallel, but it's not the best. Do not copy.
+Pavel Lebedev:  Do not copy me. Because the majority of sources are obviously electronic.
+Pavel Lebedev:  It's inside of, you know, you— you do them digitally, not on the paper. Because most of the books I have, they're on mass.
+Pavel Lebedev:  So they're not programming per se, because programming books, well, it's kind of external. So for example, I have— well, this is a book of John Conway.
+Pavel Lebedev:  Well, let's— okay, so you can— well, it's reflected. But it's John Conway, right?
+Pavel Lebedev:  And Richard Guy.
+Pavel Lebedev:  And I— well, it's— well, it's not important. So you will read books, and you will watch tutorials, whatever.
+Pavel Lebedev:  It's okay. It's totally okay.
+Pavel Lebedev:  But you will do it in parallel. Not before, but in parallel.
+Pavel Lebedev:  Because in reality, nobody will wait for you. And in fact, I've realized for myself that any book on technology is much more— programming language, whatever— is much more useful after a month or, I don't know, 2 months.
+Pavel Lebedev:  Sometime. After actual working.
+Pavel Lebedev:  Because if you read a book about something new for you, you do not completely understand everything. You don't completely understand what this book is talking about.
+Pavel Lebedev:  You don't completely understand new concepts, new ideas. If you read a book before experimenting, before actual touching some stuff, trying to do something, breaking something.
+Pavel Lebedev:  And probably it's just me, but I talked with my colleagues, and I understand it's pretty common. Because I believe you— maybe the majority of you— will support me.
+Pavel Lebedev:  Because if you, for example, right now, study on third grade or fourth grade, or you graduated recently, you probably don't remember pretty well, clearly, what lectures in the first semester were, exactly.
+Pavel Lebedev:  Even if you successfully passed all the exams, you forget the majority of it. And I don't want to say that was useless.
+Pavel Lebedev:  Not at all. Obviously not.
+Pavel Lebedev:  But you forget most of it anyway. And that's the problem.
+Pavel Lebedev:  Probably. Because if you want to have something in your head to be applicable, right— well, right away, you can use it.
+Pavel Lebedev:  Because, as my colleagues right now posted, yes, it's just fun. You know, reading is fun.
+Pavel Lebedev:  It's curious. It's— yes, it's great.
+Pavel Lebedev:  But don't— you know, don't mess, well, your pleasures with your work. It's totally different things.
+Pavel Lebedev:  You get your pleasure from reading, but you don't have much left after that. That's two different things.
+Pavel Lebedev:  Right? So if you read a book after you started experimenting with something, tinkering, touching, breaking something, doing something, you will not just understand it.
+Pavel Lebedev:  You will comprehend it. It becomes clearer.
+Pavel Lebedev:  Such a book, or tutorial, or whatever, fills gaps. It streamlines your understanding.
+Pavel Lebedev:  You get a complete, holistic vision of how something works. Obviously, you find a lot of things you did completely wrong.
+Pavel Lebedev:  And that's great. Because every mistake you have found in how you do something, you will never forget it next time.
+Pavel Lebedev:  Never, ever. But if you just, you know, read a lot of recipes one after another, do this, do this, do this, do that, well, it was something I don't remember exactly.
+Pavel Lebedev:  You will do these mistakes if you just read something and spend— just spend time reading without, well, doing actual things. And I'm totally agree.
+Pavel Lebedev:  Reading is a pleasure. That's what— I read a lot, and that's— and I know.
+Pavel Lebedev:  I'm talking from my own experience. So if you want to learn something, open your, well, laptop or— it's not important.
+Pavel Lebedev:  Run, install some packages, and start doing it. Run something simple.
+Pavel Lebedev:  Invent some problem. Solve a problem you know very well.
+Pavel Lebedev:  Just using a new language, new library. Try to do something funny with it.
+Pavel Lebedev:  Again, you can play with doing— learning something, you can play as well. It's okay.
+Pavel Lebedev:  But there is no another way to— well, I give you an analogy. If you want to ride a bicycle, don't start from books about riding bicycles.
+Pavel Lebedev:  It's much better to start by riding. And then continue.
+Pavel Lebedev:  You can read books about history of bicycles. You can read physics textbooks.
+Pavel Lebedev:  You can read something about centrifugal moment of inertia, etc., etc. And then you will connect.
+Pavel Lebedev:  When you will see this vector multiplication, your body will know what this formula is talking about. Because you did that by your muscles when you ride— well, you rode a bicycle.
+Pavel Lebedev:  Right? And programming is pretty much like— well, obviously, in programming, you don't— it doesn't, well, invoke your muscle memory, right?
+Pavel Lebedev:  But it invokes different areas in your brain, right? So I hope I explained my point of view.
+Pavel Lebedev:  So I will continue.
+Pavel Lebedev:  To make, well, the whole situation even harder, everything is perpetually changing. Because, well, the only constant is change.
+Pavel Lebedev:  So what we will do, we will throw tasks at you as fast as we can. And we will watch if you're able to survive.
+Pavel Lebedev:  So if you feel it's hard, it means it works. Because it should be hard.
+Pavel Lebedev:  We somehow try to simulate— approximately, obviously— our real-life working experience.
+Pavel Lebedev:  Because you do not have step-by-step manuals. You don't have a special education in this framework, or that language, or this tool, whatever.
+Pavel Lebedev:  And what do we expect? We— well, we expect to change you in that way that when you hear tomorrow, on this project, you need to run, I don't know, MicroPython on this microcontroller, and you need to glue in some neural network using TensorFlow and whatever, right?
+Pavel Lebedev:  It's not important. Or you need to use Kubernetes, or you need to use whatever.
+Pavel Lebedev:  And if you answer, "Okay, I begin to work with it, and I'm starting to sort it out," well, it means you're ready to work in a fluid environment, within a large team, and you will be eventually productive and useful. Obviously, you won't be very efficient right away.
+Pavel Lebedev:  It's impossible. There are no miracles.
+Pavel Lebedev:  When you have to— when you have this mindset, and you're ready to experiment, you're ready to try, you're not afraid, you know, of a new language, of a new tool. You don't say, "I don't do that.
+Pavel Lebedev:  I am—" whatever. It's so funny.
+Pavel Lebedev:  Funny when— so funny when a person who, well, knows almost nothing in some area says something like, "I am this area developer." No, you're not.
+Pavel Lebedev:  So if you know even less in another area doesn't make you this developer, right?
+Pavel Lebedev:  So we expect you to have, well, a mindset, if you want, which allows you to not be afraid to try things, to learn new things, to experiment with things. And obviously, it's not enough.
+Pavel Lebedev:  And we will talk tomorrow about the requirements. We will talk because, well, there are different things you need to, you know, to understand.
+Pavel Lebedev:  Because when we're talking about not some, well, hobby, we're talking about commercial software development. We need to talk about clients.
+Pavel Lebedev:  We need to talk about requirements. Because we get external— well, we solve problems not because of our curiosity.
+Pavel Lebedev:  We solve problems because somebody has problems. Somebody has problems, and somebody, well, is ready to pay some money for solving these problems, obviously.
+Pavel Lebedev:  And, well, there are a lot of things, well, to learn. But again, this mindset is probably the most important thing we expect you to get in 2 months.
+Pavel Lebedev:  So, as a brief summary, it's not a university course. It's not some kind of training where you pay money to have some leisure time, like vacation, where you sit and listen to somebody talk about something.
+Pavel Lebedev:  We will have very few Zoom meetups. Very few.
+Pavel Lebedev:  So we have probably in total 6 or 8, something like this. So we will finish with these meetups in 2 weeks or 3 weeks.
+Pavel Lebedev:  It's not the most important part. It's just, you know, to show you that there are alive people on the other side, and, you know, to give you the ability to ask you questions, etc., etc.
+Pavel Lebedev:  It's not, well, the most dense in terms of information thing.
+Pavel Lebedev:  Because, again, lectures, it's so— it's a strange invention. It was invented in medieval universities when books were so expensive.
+Pavel Lebedev:  It was impossible to provide students with, well, with textbooks. Because every textbook should be, well, written by hand.
+Pavel Lebedev:  Some monk should, you know, just write this book. And it was very expensive.
+Pavel Lebedev:  So in medieval universities, lectures were invented by people who were gathered together, and one, well, teacher talked from cathedral, you know, to students, yada, yada. In the modern world, it's crazy, right?
+Pavel Lebedev:  But again, we will have a few meetups. Because, well, again, just to demonstrate that there are alive people.
+Pavel Lebedev:  You don't work with some kind of, you know, AI checking you. You're not some small cog or gear in some large machine.
+Pavel Lebedev:  And so you work with real people. Okay.
+Pavel Lebedev:  That was about our general, if you want, approach.
+Pavel Lebedev:  What's the main idea behind this program? A few notes about myself.
+Pavel Lebedev:  I've worked in this industry for a pretty long time.
+Pavel Lebedev:  I began writing code in 1992. And I've been working in IT professionally for, well, it was since 1998.
+Pavel Lebedev:  So kind of 28 years.
+Pavel Lebedev:  Well, it's so long ago. And during this period, I worked with different platforms.
+Pavel Lebedev:  I worked with JavaScript, with Java. I worked with C#, with Ruby, with Python, and many other things I touched, well, more deeply than others.
+Pavel Lebedev:  I have different hobbies related to microcontrollers and programming in low-level.
+Pavel Lebedev:  Let's say assembler.
+Pavel Lebedev:  So when you— if you want to, you know, to implement something like video generation or Ethernet protocol in 512 bytes of memory, not gigabytes, not megabytes, not kilobytes, but just bytes, right? So it's kind of— that's kind of my thing.
+Pavel Lebedev:  And one of my responsibilities in this company is— it's not the only one, but one— well, what I can say, it's kind of my— I don't know how to describe it, but one of my responsibilities is supervising our educational programs. And, well, new, young candidates.
+Pavel Lebedev:  And, well, that's enough about me. So what are our expectations?
+Pavel Lebedev:  What do we expect from you? We expect that you solve stated tasks, and obviously you implement the project, right?
+Pavel Lebedev:  And after project implementation, as I wrote in the main channel, we expect you to submit your implementations. That's the most important part.
+Pavel Lebedev:  I'm not sure how we will proceed because in the last group we had so many useless things.
+Pavel Lebedev:  A large part of students' project implementation. Many students submitted AI-generated something, and so I'm not sure.
+Pavel Lebedev:  I still think about it. But probably we will have some kind of pre-screening.
+Pavel Lebedev:  So probably we'll filter out some submissions. Because we're not really interested in people who, you know, do something in 2 last days just because, well, they have some kind of deadline, and that's it.
+Pavel Lebedev:  So if you're not motivated, okay. You do whatever you want.
+Pavel Lebedev:  Nobody, you know, nobody forces you to do anything, right?
+Pavel Lebedev:  So probably. I'm not sure about it.
+Pavel Lebedev:  So maybe we will talk with everybody, or maybe we will have some kind of, well, pre-screening process when we filter out totally generated by AI craziness, and we will, well, you know. Because, again, you can generate something working, but in— of course, we're interested in what's in your head.
+Pavel Lebedev:  Because we don't need your projects. Because everybody will have the same project requirements.
+Pavel Lebedev:  So you won't implement— you will work individually, but you will solve— everybody will solve the same problem. So we don't need your implementation.
+Pavel Lebedev:  We need something in your heads, right? Okay.
+Pavel Lebedev:  So after that, you will have 1 week to integrate your projects with third-party services.
+Pavel Lebedev:  Because in modern software development, it's very important to be able not to do— to do something from scratch. Sometimes you have to do that, but very often you use partial, well, some things, some, well, blocks, some components from third-party services.
+Pavel Lebedev:  Because obviously you won't implement some tickets, help tickets in your application from scratch. You won't implement some CRM system from scratch, or report generation, etc., etc.
+Pavel Lebedev:  So we will ask you to integrate your projects, your implementations, with third-party services. But it will be limited for 1 week.
+Pavel Lebedev:  So that's the absolute last task. So after project defense, you will get an additional week for that, but that's it.
+Pavel Lebedev:  So don't worry. It's not some kind of infinite process that goes forever.
+Pavel Lebedev:  We will finish in 2 months, generally. So obviously we have a new year, well, in 2 weeks, right?
+Pavel Lebedev:  A little bit more. But I hope it won't mess with your work.
+Pavel Lebedev:  And obviously some of you will give up, and some of you will invent some kind of, well, explanations. It's the wrong company, wrong tasks, wrong process.
+Pavel Lebedev:  Not what I expected. But my favorite, obviously, it's too difficult.
+Pavel Lebedev:  Well, again, no pain, no gain. It should be difficult.
+Pavel Lebedev:  But there were several times when students gave up. Even I know for sure that their results were not the worst.
+Pavel Lebedev:  They were very— well, no, they worked really well. But so I don't want to, you know, to make you afraid.
+Pavel Lebedev:  And I specifically ask you to submit your results. Because there is a very— I will post about it in main channel.
+Pavel Lebedev:  I won't spend time right now. But you should understand that when you quit something, it's a very dangerous precedent for your life in general.
+Pavel Lebedev:  It's a very, very bad habit.
+Pavel Lebedev:  Because you see, it's very easy to say something like, "It's just, you know, it's just one opportunity. So I just quit.
+Pavel Lebedev:  It's not a problem for my life." Well, that's true, but you get a very bad habit.
+Pavel Lebedev:  It's like you say, "Well, just one cigarette. It's not a problem.
+Pavel Lebedev:  One cigarette won't kill me. It's just one cigarette, right?
+Pavel Lebedev:  It's not a problem." Right?
+Pavel Lebedev:  Well, technically that's true. But you see the problem, right?
+Pavel Lebedev:  So please try to finish any result you will get. You will add to your knowledge, to your invest in your, well, in your development, in your, well, in your future, in your brain.
+Pavel Lebedev:  So how we estimate your result, it's kind of our thing, right? It's our problem.
+Pavel Lebedev:  But whatever you achieve, it will be your achievement. So I just ask you not to throw it away.
+Pavel Lebedev:  Okay.
+Pavel Lebedev:  That timeline I described. So for 2 weeks you will solve small tasks.
+Pavel Lebedev:  And the purpose of these tasks: to study separate concepts, to learn how to install packages, libraries, models, whatever you have. To learn to work without detailed instructions.
+Pavel Lebedev:  To understand what requirements are. To understand that your problem doesn't exist in vacuum.
+Pavel Lebedev:  It's not some kind of abstract hollow vault, you know, with patterns and best practices. There are some external requirements.
+Pavel Lebedev:  Well, let's call it some business requirements. But obviously it can be different kind of functional and non-functional requirements.
+Pavel Lebedev:  In classical terms, for example, some performance or scalability metrics. Anyway.
+Pavel Lebedev:  But these requirements are external to your wishes. And generally, so you— if you want to make money, you're obliged to implement some requirements, right?
+Pavel Lebedev:  So for 3 weeks you will work with several small tasks.
+Pavel Lebedev:  You will get some additional content. There are several channels on our server.
+Pavel Lebedev:  And I will post some information about technical interviews.
+Pavel Lebedev:  And I will start for, let's say, for 2 weeks with not technical topics, but about interviews. Because it was— there were several groups.
+Pavel Lebedev:  It varies very much. Because when nobody asks questions, generally nobody asks questions.
+Pavel Lebedev:  And vice versa. If somebody starts asking questions, other people don't feel, well, too scared to ask more questions.
+Pavel Lebedev:  And I got questions, and they were very often not related to technical topics. So I've decided to add some non-technical content as well.
+Pavel Lebedev:  And I want to start with it. Because it's always— I don't want to, you know, to— because it's— I know too exactly what I want to describe.
+Pavel Lebedev:  What algorithms I want to describe, what design patterns I want to describe, what things I want to talk about. Related component design, algorithm design, etc.
+Pavel Lebedev:  But, well, this soft skill or something, it's much more, you know, non— well, not well-defined area.
+Pavel Lebedev:  So be patient for 2 weeks.
+Pavel Lebedev:  For 2 weeks content in the interview channel will be not technical per se, but we will get there. And in practice channel, well, from the very beginning you will get technical things.
+Pavel Lebedev:  And I will continue to work. You will get more exercises, etc., etc.
+Pavel Lebedev:  But the most important part, obviously, is main channel, where obligatory tasks are posted. You have already 3 tasks, and you will get the next one maybe tomorrow, maybe Wednesday, but in a day or two.
+Pavel Lebedev:  So again, do read everything posted in the main channel. And the most important part, obviously, is the project.
+Pavel Lebedev:  You will have 1 month, and you will implement a fully functional web application.
+Pavel Lebedev:  And, well, after project defense, you will have a week for integration.
+Pavel Lebedev:  But I've already talked about that. Do you have any questions?
+Pavel Lebedev:  I'm not sure. Ask.
+Pavel Lebedev:  You have chat. You can type your question.
+Pavel Lebedev:  Because we will spend too much time turning on my mics and talking.
+Pavel Lebedev:  So it's better to type.
+Pavel Lebedev:  I'm not sure about your question about mixing languages. So generally, as an engineer, I believe that language is a tool, and it makes very— you won't be very successful, very useful, and being very, very, well, very, very specialized too.
+Pavel Lebedev:  Very, very narrow. First of all, because it will be very difficult to, you know, to integrate you into specific projects.
+Pavel Lebedev:  Because if you have a very, very narrow tool set, you need a very small subset of projects available to you, right? So it's pretty difficult to find a job for this narrow tool set.
+Pavel Lebedev:  And it's difficult to work with such a person. Because very often you need to add very much— a lot of small things, small expertise to this person.
+Pavel Lebedev:  Because he's so narrow, you need to add something. But again, if you find a large project, it's okay.
+Pavel Lebedev:  But on the smaller the projects, the more difficult. Because if expertise is very, very narrow, there are a lot of areas to cover.
+Pavel Lebedev:  And you need to— and very often you understand. So for example, right, you know how to work with some specific Java package very well.
+Pavel Lebedev:  You're very, very good at that. But you need to use just a bit some another package, Java package.
+Pavel Lebedev:  Or you need to use something else. Not Java, Elang, or Rust.
+Pavel Lebedev:  Or you need to, you know, to use Kubernetes, or whatever. And you don't know this because you're very, very narrow expertise.
+Pavel Lebedev:  But project is pretty small, and you need this expertise, and you need this. So you have to find a person and allocate some part-time of this person to help this narrow specialist.
+Pavel Lebedev:  So it's very difficult to work with such people. So it's difficult to find a project, because only small part, small part of possible projects are suitable for this narrow person, right?
+Pavel Lebedev:  You have to connect to this person additional, well, resources, right? And the next problem, when industry changes and moves to some other area, this person can become obsolete, right?
+Pavel Lebedev:  So generally, I don't believe you're a very, very narrow expertise.
+Pavel Lebedev:  So programming language is a tool. And obviously, to be an efficient engineer, you should know several languages, to have experience.
+Pavel Lebedev:  Not just, you know, know like I read a book. No.
+Pavel Lebedev:  Have experience using multiple languages. It's okay.
+Pavel Lebedev:  The more experience you get, the more fluent you will become. You won't be afraid.
+Pavel Lebedev:  You know, you will understand code written in one language. It won't be a problem at all.
+Pavel Lebedev:  So you won't measure your expertise in number of languages anyway, right? So, but I mix what— it depends on the project.
+Pavel Lebedev:  Obviously there are projects when the project required using several programming languages. And it's okay.
+Pavel Lebedev:  Because, for example, we had a solution which included very different things in one. Because we use Java, we use Elang, we use Swift, and we— I'm not sure.
+Pavel Lebedev:  I— probably it was PHP, but I'm not sure. Because I was working on a very early stage of this project, on the core.
+Pavel Lebedev:  And this project we did a processing of a large number of audio streams on the server.
+Pavel Lebedev:  And we needed to implement multiple, well, client solutions. We need mobile phone applications.
+Pavel Lebedev:  And obviously we use Swift and Android to Java to do that Kotlin. And we used Java on the server as well.
+Pavel Lebedev:  But the core was written in Elang. So in some projects it's necessary.
+Pavel Lebedev:  But another project you use, well, you have JavaScript, you use Node.js, you use, well, React, and that's it. So the same for C#.
+Pavel Lebedev:  Well, sometimes you use C# and JavaScript, right?
+Pavel Lebedev:  Okay. I'm not— I don't know what do you mean how I win the project.
+Pavel Lebedev:  You should implement the project later. Yes, right now you have tasks from 1 to 3. 1 to 3. 3 tasks.
+Pavel Lebedev:  But you will get more tasks later.
+Pavel Lebedev:  You submit your task to the bot, you get an answer from the bot.
+Pavel Lebedev:  The solution is accepted or not accepted, right?
+Pavel Lebedev:  Attendance. What do you mean by attendance?
+Pavel Lebedev:  Attendance on this Zoom meetups? No.
+Pavel Lebedev:  It's— again, it's— we will have very few of them.
+Pavel Lebedev:  I'm not sure. Can you— can you rephrase your question?
+Pavel Lebedev:  Because what example should— oh, you mean— no.
+Pavel Lebedev:  You can— you use the language specified in the task description.
+Pavel Lebedev:  So for the first task, it's required to use JavaScript. Because, well, because again, I described why it's so, right?
+Pavel Lebedev:  I won't repeat it. But for the second and the third tasks, you use your language.
+Pavel Lebedev:  So if you're in C# group, you use C#. If you're in JavaScript group, you use JavaScript.
+Pavel Lebedev:  I— I don't know. Retention rate.
+Pavel Lebedev:  What does it even mean? Come on, bro.
+Pavel Lebedev:  It depends on what you— so if you're talking about rate, it means you should use some number as a base, right?
+Pavel Lebedev:  And as I said before, a lot of people just copied questions from the test you had to be enrolled in this program. To the ChatGPT and copied answers.
+Pavel Lebedev:  Because I know for sure that in limited time, it's impossible to have 100% perfect answers just because.
+Pavel Lebedev:  So to answer all these questions perfectly, you have to get very, very deep good experience. Or you have to have, what, much more time, you know, to think and— but to do it quickly.
+Pavel Lebedev:  So a lot of you just copied these questions from ChatGPT.
+Pavel Lebedev:  And many of you will drop out in 2 or 3 weeks. So what retention rate should— are you asking?
+Pavel Lebedev:  From the very beginning, it's so small. So it's— it's even scary.
+Pavel Lebedev:  But successfully complete. What is successful complete of the program?
+Pavel Lebedev:  From our point of view, successful completion of our program, and if you do everything so great that we want to hire you, and we hire you. And it means, well, we hired you.
+Pavel Lebedev:  So if you successfully completed the program that we want to hire you, we hire you. So 100%.
+Pavel Lebedev:  So again, so in fact, what you're asking is, is it possible to be hired? Well, it depends on how hard you will work.
+Pavel Lebedev:  No. Not tasks JavaScript.
+Pavel Lebedev:  The only— the first task is specifically JavaScript. You need to use JavaScript and just it.
+Pavel Lebedev:  And every— all the rest are specifically— I specifically wrote that you use the language of your specialization. So if you're in C# group, you use C#.
+Pavel Lebedev:  But in some task, I wrote that you can use any language at all.
+Pavel Lebedev:  No. You need to implement our requirements for the project.
+Pavel Lebedev:  The question about, can I use my previous projects? No.
+Pavel Lebedev:  Because we will ask to implement our requirements. Yes.
+Pavel Lebedev:  Tasks in the main channel, which are specified as a numbered task, they're kind of expected that you solve them. Obligatory is very— again, it's very strange.
+Pavel Lebedev:  It's very strange work to use. So we expect you to solve these tasks.
+Pavel Lebedev:  There are several optional tasks. I specifically mark them as optional.
+Pavel Lebedev:  Because they're not very, well, educational per se, but they kind of— again, you show your engineering skills, your motivation, your mental flexibility if you want. They're not very, very trivial.
+Pavel Lebedev:  Because the first, the second, and the third task, they're so trivial. There is nothing actually to think to, you know, to solve this problem.
+Pavel Lebedev:  They're very, very basic. Like school-level basic.
+Pavel Lebedev:  So if you have some computer science in your school, you should be able to solve this task. There is nothing to think about it.
+Pavel Lebedev:  Just read file, call a function, pass file content to this function, sort the result using sort function. And that's it.
+Pavel Lebedev:  Concatenate strings. That's it.
+Pavel Lebedev:  Very, very basic, right? But optional tasks, they're not so, if you want, so obvious.
+Pavel Lebedev:  You have to think about how to solve them. But— but— so they're optional.
+Pavel Lebedev:  There is no such— we are not interested in your ability to use AI.
+Pavel Lebedev:  Because it's like, you know, it's just as crazy. Like your ability to use Google Search.
+Pavel Lebedev:  It's kind of expected that you can type, well, some queries in natural language.
+Pavel Lebedev:  So you can— you can do that. Well, that's a great skill.
+Pavel Lebedev:  So we don't want to— we won't check it. So we're not interested in it.
+Pavel Lebedev:  But again, you can use AI. But what's left in your head?
+Pavel Lebedev:  I know for sure, because again, for several groups demonstrated that perfectly, that you make— most of you will make problems for yourself. Over-relying on AI agents.
+Pavel Lebedev:  Because generally, you can ask to do solve tasks for you.
+Pavel Lebedev:  And if you— and that's it. We're not interested in the solution of this task.
+Pavel Lebedev:  We're interested in your brains to be able to add value to our team. So if you can do just that, we won't— we're not interested in you.
+Pavel Lebedev:  But again, you can— for me, I'm very, very— I'm pretty sure of what I'm talking about. For me, can I use AI is the same crazy question as can I use IDE?
+Pavel Lebedev:  Or can I use autocompletion? Obviously you can use it.
+Pavel Lebedev:  What's the problem? But how will you use it?
+Pavel Lebedev:  So the perfect analogy, probably, is the same.
+Pavel Lebedev:  So the work groups before our that solve very similar tasks.
+Pavel Lebedev:  Can I copy the project and the task solution from somebody else's GitHub repository and submit it? Well, you can, right?
+Pavel Lebedev:  So can I use AI to generate a solution? Yes, you can.
+Pavel Lebedev:  But what for? Because we will talk to you.
+Pavel Lebedev:  We obviously— we won't hire anybody just by submissions. We will talk with you, literally, one-to-one.
+Pavel Lebedev:  And we will ask questions in real time. So we will watch you answering this question.
+Pavel Lebedev:  And if you will answer, well, let me think about it.
+Pavel Lebedev:  You said, how can I— okay.
+Pavel Lebedev:  Really? And I'm not joking.
+Pavel Lebedev:  There are people who do exactly this. You won't work.
+Pavel Lebedev:  You will be fired with disgrace right away. So you— okay.
+Pavel Lebedev:  So you will lie successfully for people who talk with you. Because, well, we— all people make mistakes.
+Pavel Lebedev:  It's okay, right? So you will lie successfully.
+Pavel Lebedev:  And you get— will be get hired. So in 2 days, you will be fired with disgrace forever.
+Pavel Lebedev:  You will get big black letters in your— in your— because, well, you obviously— you sign official documents, contracts, yada, yada, yada. But you have test period.
+Pavel Lebedev:  So you don't sign permanent contract for 2 years or something like this. You sign an intermediate contract for test period, obviously.
+Pavel Lebedev:  So in a few days, you will be fired with disgrace. And you will be marked as never lying son of a gun, right?
+Pavel Lebedev:  Or daughter of a gun. So what— so again, but you can use whatever you want.
+Pavel Lebedev:  Like, can I— can I use Search? Can I use 1 to— obviously.
+Pavel Lebedev:  So but what— what do you want to achieve? I really— when I give you an analogy with a gym, it's a good analogy.
+Pavel Lebedev:  So you can ask your friend to go to gym instead of you. Yes.
+Pavel Lebedev:  So you can— you can have tracker which will show some distance, right?
+Pavel Lebedev:  Well, we— the goal of our program is to hire talented people. Yes.
+Pavel Lebedev:  If you completed a large enough part of the project, you will get a PDF certificate. Yes.
+Pavel Lebedev:  Yes, obviously. You will defend your project.
+Pavel Lebedev:  No. You will get requirements for the project.
+Pavel Lebedev:  You will get the same requirements. You will solve— all of you will solve the same problem, the same set of requirements.
+Pavel Lebedev:  Based on your performance, we— you can be expected to be hired. You will get— well, I've wrote about this about certificates in the main channel.
+Pavel Lebedev:  So you can refer to main channel.
+Pavel Lebedev:  After submitting the task, it isn't telling me. Please send me a direct message.
+Pavel Lebedev:  I see in the history that a lot of people successfully submitted solutions and all the problems related to incorrect comment format. Because somebody sent something like "test" instead of "task" or something like this.
+Pavel Lebedev:  So send me a direct message.
+Pavel Lebedev:  State till the last? What's state?
+Pavel Lebedev:  So we even— we don't have even Zoom meetings.
+Pavel Lebedev:  Again, anyway. Hiring depends on many, many factors, including your location, your English skills.
+Pavel Lebedev:  Obviously, the most important is your results. But you will get additional tests.
+Pavel Lebedev:  For example, you will pass a math test. You will work with neural networks.
+Pavel Lebedev:  You will solve integration tasks. So you will have— your results is not a— well, is not a linear scale.
+Pavel Lebedev:  It's a matrix, if you want. And successfulness, well, the better your results, the higher the probability you will be hired.
+Pavel Lebedev:  But there are additional limitations. For example, if you work in some regions, you may be limited by requirements, for example, by your English level.
+Pavel Lebedev:  Because we need to communicate with you in English. And if you don't speak English on the level enough to be able to communicate with you, again, it shouldn't be perfect English, right?
+Pavel Lebedev:  So I'm pretty sure we don't expect from any of you English better than my terrible. So I do a lot of mistakes, right?
+Pavel Lebedev:  And, well, but I can listen to people speak English. I can talk somehow terribly.
+Pavel Lebedev:  I can write a bit, right? But— but again, you have to have some minimal English level.
+Pavel Lebedev:  So there are different additional requirements.
+Pavel Lebedev:  And obviously, there is a limitation related to your expectation.
+Pavel Lebedev:  So even if we are ready to make a proposal, it doesn't mean that you will accept our proposal. Because maybe you want so much money, we're not ready to propose you as a junior, right?
+Pavel Lebedev:  If possible to attach date with the day will be helpful to do optional task. I'm not sure what you're talking about, about what date.
+Pavel Lebedev:  Well, unlimited vacancies, obviously no. But we operate in 15 countries.
+Pavel Lebedev:  And that's actual— probably actual— at least 15 countries. Because after some period, it became very difficult, you know, to track in which countries we have new offices.
+Pavel Lebedev:  Because I know for sure we have small offices that consist of few people, like 5 or something. But it's not very useful.
+Pavel Lebedev:  Because it's only beginning, and probably we need half a year or year to make this office fully operational and hire people, etc., etc. But we have 15 offices in 15— not 15, we have much more offices.
+Pavel Lebedev:  We have offices in 15 countries. We have several offices in several countries.
+Pavel Lebedev:  Like we have several offices in Belarus, and we have several offices in Poland. And we have 2 offices in Georgia.
+Pavel Lebedev:  But we have offices in 15 countries that has some specific processes, some merch products. Because our design team creates calendars for offices, and they publish calendars for 15 countries.
+Pavel Lebedev:  So I know for sure that we have offices large enough in 15 countries. And there are obviously different local situations in the market.
+Pavel Lebedev:  So I cannot say we have unlimited hiring capabilities, because it changes between offices all the time, right? So we don't have a quota.
+Pavel Lebedev:  So we don't have quotas that we should hire 30 people, or 50 people, or 10 people, or something like this. We don't have a quota.
+Pavel Lebedev:  But obviously, we don't have infinite hiring capability as well. Fine.
+Pavel Lebedev:  Yes. Majority of— you know, company has changed very much in 2020s when COVID striked.
+Pavel Lebedev:  Because before that, we worked only in the offices. And it seemed— it seemed at the time it's totally impossible to work remotely.
+Pavel Lebedev:  Because our processes required, you know, very close cooperation, discussion, and working together, and meetings, whatever. And, well, when COVID striked, we have to— we were forced to change.
+Pavel Lebedev:  And right now, the majority of engineers in the company works remotely. For example, I myself, I'm working right now from my home.
+Pavel Lebedev:  I'm not in the office right now. I'm currently located at Warsaw in Poland.
+Pavel Lebedev:  And we have office there in the center of the city, in Atlas Tower, on the 22nd floor. It's a great view, by the way.
+Pavel Lebedev:  And Warsaw is a very beautiful city. But it's— I at least 4 days in a week, I work from home.
+Pavel Lebedev:  I go to office because, well, it became too boring. So I want to have some— well, to meet people, to talk, to have some, you know, real-life communication.
+Pavel Lebedev:  But it's— majority of people works remotely. Today, if you have an internet access, and you cannot work without internet access anyway, right?
+Pavel Lebedev:  So it's not a problem.
+Pavel Lebedev:  It's operational. In India, it's operational office.
+Pavel Lebedev:  India for sure has own calendar, etc. I don't know how many people in off— because again, it's not my kind of, well, thing.
+Pavel Lebedev:  I don't track this information. It's not.
+Pavel Lebedev:  But it works. It works.
+Pavel Lebedev:  We've opened it not very long ago.
+Pavel Lebedev:  But it works already, and we hire people there.
+Pavel Lebedev:  Okay. So just a few notes about the company.
+Pavel Lebedev:  Because we talk about, well, offices.
+Pavel Lebedev:  Our company was founded in 1998. And it's— if we talk about company from outside, we've completed more than 1,600 successfully— well, successfully completed projects.
+Pavel Lebedev:  More than because it's very difficult to calculate. But our marketing team calculated.
+Pavel Lebedev:  They collected more than 1,600 case studies with testimonials, project descriptions, well, some awards, if it was applicable, certifications, etc., etc.
+Pavel Lebedev:  So successfully completed. We have such so many case studies.
+Pavel Lebedev:  We are listed in different, well, ratings, like in Software 500 and Best of Global Outsourcing 100.
+Pavel Lebedev:  We have clients in many, many countries all around the world. We worked with Cisco.
+Pavel Lebedev:  We worked with Adidas. We worked with Expedia.
+Pavel Lebedev:  We worked with Toyota. We worked with British Petroleum, with Shell, with London Underground.
+Pavel Lebedev:  So we have, well, many clients in many, many industries. We have partnerships with Microsoft, with Anthropic, with Salesforce, with Amazon, with Atlassian, in other companies.
+Pavel Lebedev:  Generally, partnership means that we have enough certified specialists to be listed as a partner. It works this way.
+Pavel Lebedev:  So many, many software companies are interested in, you know, screwing into industry by asking people to pass some kind of certification. Because if you pass, for example, Anthropic certification, or Microsoft certification, or whatever certification, or Salesforce, etc., etc., it means that you will use these products, right?
+Pavel Lebedev:  Because you spent some money, spent some time gaining this experience, etc., etc. Right?
+Pavel Lebedev:  But from our point of view, we are interested in that because we can say to our potential clients that, see, we are certified, we have partnership, we can have some joint things. Like, for example, Microsoft sells their licenses, and we sell our customization for Samsung.
+Pavel Lebedev:  That's a very, very big thing today. Because Microsoft, as a company, is not interested in, well, solving problem of any specific business.
+Pavel Lebedev:  They have no capacity. It's not interesting.
+Pavel Lebedev:  Because it's difficult. It's a mess.
+Pavel Lebedev:  There are specific details, here, there, and the other. They sell a big product that should be universally useful for everybody, right?
+Pavel Lebedev:  But there are specific needs for this specific business, specific functionality we need to implement, integration with their internal solutions, creating something unique that this big product doesn't have, etc., etc., right? So migration, integration, etc., etc.
+Pavel Lebedev:  That's why partnership is interesting for us. And you can check our site, itransition.com.
+Pavel Lebedev:  There are partners listed there.
+Pavel Lebedev:  Well, you can— obviously, this information has some delay in updating. Because, well, we don't update the site every week.
+Pavel Lebedev:  Because, well, stability, we should— for example, we have a partnership with Anthropic very recently. It was several weeks ago.
+Pavel Lebedev:  It was officially signed. So I'm not sure about do we have it on our site yet, or we will.
+Pavel Lebedev:  But it will be updated, obviously. It's from outside.
+Pavel Lebedev:  From inside, our company consists around 3,000 of engineers. And we have offices— well, I tried to list countries as I remember.
+Pavel Lebedev:  But I'm sorry if I didn't list your country again. You can check our site, but it's incomplete list.
+Pavel Lebedev:  Because we have offices in Belarus and Ukraine as well, and for several geopolitical reasons, we don't list our offices in Belarus and Ukraine.
+Pavel Lebedev:  We don't have office in Russia, but we have office in Ukraine and in Belarus.
+Pavel Lebedev:  We have offices in Bangladesh. We have office in Georgia, Germany, Kazakhstan, Lithuania, Mexico, Netherlands, Poland, Uzbekistan, USA, UK.
+Pavel Lebedev:  What did I miss? Portugal, right?
+Pavel Lebedev:  Mexico, I said. And I probably missed some countries.
+Pavel Lebedev:  But I'm sorry. Again, you can— but if you— there, it means that we have office in your country, or you can be legally hired in your country, right?
+Pavel Lebedev:  You see, we— it's— we're obviously interested in you, in your growth inside of company. Because for me, I'm very proud that my students became a big part of company.
+Pavel Lebedev:  For example, director of our USA office is a student of mine.
+Pavel Lebedev:  It was 17 years ago, something like this. 17, maybe. Something like this.
+Pavel Lebedev:  And she's a director of USA office. And obviously, it's my big personal.
+Pavel Lebedev:  I'm very happy to say that people grow, and we— I have a lot of engineers in the company, and have 2 technical coordinators in our company, a lot, who completed this program.
+Pavel Lebedev:  And you will work with people who completed this program as well, and work as engineers. So you will— I believe, Andrew, you will meet from .NET.
+Pavel Lebedev:  He completed this program something like 20 years ago. He's a very experienced engineer.
+Pavel Lebedev:  Well, 20 years is not— it's a good experience. So we are interested in your growth.
+Pavel Lebedev:  But obviously, right now, we're talking about hiring you as a junior developer. That's— you have to, well, demonstrate your skills.
+Pavel Lebedev:  You won't be hired as, I don't know, as a CTO of company right away.
+Pavel Lebedev:  Yes. Office in Bangladesh was operational for several years, right?
+Pavel Lebedev:  So it's— we've opened in 2023.
+Pavel Lebedev:  I'm not sure exactly, but it's— it works for several years.
+Pavel Lebedev:  I'm not sure. Again, we're looking for talented people.
+Pavel Lebedev:  And we're doing it for 20 years. And we hire talented people to become part of our team.
+Pavel Lebedev:  What's the interest and benefit of that? Because great people do great things and make together money.
+Pavel Lebedev:  That's kind of business model. So I just explained why it's so.
+Pavel Lebedev:  Because a lot of people in a company, starting from developers and directors of offices, completed this program.
+Pavel Lebedev:  So that's our benefit.
+Pavel Lebedev:  There is nothing— well, nothing more. So again, I cannot promise that we hire everybody for this reason.
+Pavel Lebedev:  Because we look for interested people, right?
+Pavel Lebedev:  Okay. Don't be— again, I don't believe in that too kind of— two kinds of incorrect estimates.
+Pavel Lebedev:  And there is— so it's a well-described, well-studied effect. It's Dunning-Kruger effect.
+Pavel Lebedev:  You can check it on, well, on Wikipedia, for example. It's studied pretty well.
+Pavel Lebedev:  So generally, people who are unqualified, not very smart, let's say simple people, they overestimate their capabilities. And vice versa.
+Pavel Lebedev:  People who are very smart, very capable, very mentally flexible, they underestimate their capabilities. So it works both ways.
+Pavel Lebedev:  The naive explanation is that people who don't know how complex the world is, they don't know how many things they don't know. And vice versa.
+Pavel Lebedev:  The very knowledgeable person, a very knowledgeable person, a very smart person, a person who knows a lot of things, such person, she or he understands how many things she or he do not know yet.
+Pavel Lebedev:  It's so-called Dunning-Kruger effect. Again, you can check it for yourself.
+Pavel Lebedev:  It's not some kind of philosophical idea. It's a well-studied, well, situation, well-studied effect on people.
+Pavel Lebedev:  So I'm not— I ignore mostly when people say, "I know a lot," or, "I don't know anything," "I'm very strong," or, "I'm very weak." I'm not really interested.
+Pavel Lebedev:  Demonstrate your results, and we'll see. Right?
+Pavel Lebedev:  Okay. So just a few words more about the company.
+Pavel Lebedev:  So we have an option to work remotely, as I said before. We try to diversify our expertise.
+Pavel Lebedev:  For example, we try to maintain at least 2 platforms, to use at least 2 platforms in every production department. It's not so easy, but we try to do it.
+Pavel Lebedev:  So we're very interested in engineers who have wide expertise. And I explained it in the main channel, and today I talked about it as well.
+Pavel Lebedev:  Usually, when we have an office in some country, we buy in some cases, or we rent more often some office spaces in the capitals of these countries. So generally, in capital— so if we have offices in some country, it means we have at least some physical place.
+Pavel Lebedev:  Because, well, you know, it's usually— you're usually legally obliged to have a physical address for an office.
+Pavel Lebedev:  There are exceptions, obviously, but it's pretty typical. So we have— usually, we open offices in the capital.
+Pavel Lebedev:  In some countries, we have several offices, but it's mostly in countries where we have a lot of developers, so a lot of engineers. So generally, it's a case where we have at least 500 engineers or more than we may have several offices, right?
+Pavel Lebedev:  Well, all the software companies— what are you talking about? How?
+Pavel Lebedev:  Well, we have— well, our company, obviously, is not very young, but oldest now. What do you mean, oldest?
+Pavel Lebedev:  Oldest. Old company.
+Pavel Lebedev:  The word "company" is that built temples for 1,400 years.
+Pavel Lebedev:  Japanese company, the oldest company in the world. That's an old company.
+Pavel Lebedev:  I'm not sure about what you're asking. Is it possible to work in your headquarters in your country?
+Pavel Lebedev:  Obviously. But again, what do you mean by criteria?
+Pavel Lebedev:  So generally, if you work in our company, and you decided to relocate, well, you can relocate and, well, change your contract and sign a new contract in another country. But you probably ask some other question.
+Pavel Lebedev:  I'm not sure. You probably ask, "Can you relocate me?"
+Pavel Lebedev:  Well, we won't relocate a junior just because a junior wants that, obviously. So if you became a very, well, very useful, very qualified person, and you will say, "I want it," well, obviously, the company will help you.
+Pavel Lebedev:  But there is no such thing like automatic relocation of juniors from one country to another. It's— well, why?
+Pavel Lebedev:  It makes no sense.
+Pavel Lebedev:  But yes. So generally, if you legally can be in a country, you can, well, be in this country and, well, apply for a job in this country, right?
+Pavel Lebedev:  And obviously, if we know you, and you work in one office, we can hire you in another office. Because we have teams split between countries.
+Pavel Lebedev:  So again, it's not exactly always easy. Because very often, you work on some specific project today, or a few projects, and you work in some production department.
+Pavel Lebedev:  Because companies have multiple production departments. Because it cannot work as a single structure.
+Pavel Lebedev:  Because we have a lot of projects working in parallel, right? And to make it manageable, we need to have some kind of structure, right?
+Pavel Lebedev:  So we have production department. And usually, the production department has team members in 1 or 2, maybe 3 locations.
+Pavel Lebedev:  But it's unmanageable for a production department to have teams, well, in 15 countries. I have no exact statistics, but it usually works so.
+Pavel Lebedev:  So there are some limitations in logistics when you have to switch from one department to another. And it's possible, obviously, but it requires some effort.
+Pavel Lebedev:  It's not some kind of automatic process or something like this.
+Pavel Lebedev:  Trainees who demonstrated the best results are selected for permanent roles.
+Pavel Lebedev:  Not frequently. It's updated frequently, but it's not updated in real time.
+Pavel Lebedev:  Because, well, typically, we update our site, well, 4 times a year, or something like this. Because you have to understand, there are a lot of things when we have a big company, and we have a stream of clients linked to different sources.
+Pavel Lebedev:  We get clients from different— well, we work, we participate in different conferences. We always use references from our old clients.
+Pavel Lebedev:  It's the most important source of new clients. But also, we use internet marketing, obviously, right?
+Pavel Lebedev:  And all changes to the site of a big company, it's a dangerous process. Because technically, it's easy.
+Pavel Lebedev:  There is nothing— well, you change a few lines of code, you change a few lines of HTML, and that's it, right? But we have to be sure that the site, after updates, won't go down in search results, won't go down in different aggregators, ratings, etc., etc.
+Pavel Lebedev:  So it's not— there isn't.
+Pavel Lebedev:  I don't understand this question. As an optional task, mandatory to submit.
+Pavel Lebedev:  They're optional. What do you— what optional means?
+Pavel Lebedev:  They're optional. It's kind of— I'm turning to mandatory because it's optional.
+Pavel Lebedev:  You can resubmit your solution, right?
+Pavel Lebedev:  It depends. We will talk about requirements tomorrow.
+Pavel Lebedev:  So you have— for the first task, you have a specific requirement, which, well, it explicitly specifies the acceptance criteria. The smaller, the better.
+Pavel Lebedev:  The second and the third task, you don't submit your code at all. So you can do whatever you want.
+Pavel Lebedev:  Generally, I can— if you want to summarize into what people— and I'm sorry, but I have to switch to the Russian part of the group.
+Pavel Lebedev:  So I will finish in a few minutes. But if you have questions, you can send to me via direct messages.
+Pavel Lebedev:  You can ask in the chat channel, and you can send me an email if you want. So again, but answering the question about people and criteria for people.
+Pavel Lebedev:  So generally, there are 2 criteria. Be smart in the sense to be able to provide added value, right?
+Pavel Lebedev:  So we're looking for smart people, right?
+Pavel Lebedev:  And the second, you have to be able to get things done. Because one of that is not enough.
+Pavel Lebedev:  So if you're very, very persistent, but not very bright, you won't be useful. And vice versa.
+Pavel Lebedev:  If you're very bright, but not persistent enough, you can solve any problem, but you get bored so quickly so you don't finish anything. That's not useful.
+Pavel Lebedev:  So this is 2 criteria.
+Pavel Lebedev:  Okay. So you repeat the same questions.
+Pavel Lebedev:  I won't spend time on that.
+Pavel Lebedev:  So solve how to spend time, solve tasks, and implement the project.
+Pavel Lebedev:  How much time?
+Pavel Lebedev:  I don't know the answer to this question. It depends on you.
+Pavel Lebedev:  This varies a lot. Because we are pretty different.
+Pavel Lebedev:  When I talked about getting things done and being smart, I didn't say anything about being able to get solutions very quickly. Because we differ in this area very, very much.
+Pavel Lebedev:  And some people need much more time to adapt, to become efficient.
+Pavel Lebedev:  Other people are more flexible. And obviously, the faster, the better.
+Pavel Lebedev:  But again, it's not the only one criteria. So if you slowly adapt, and you become efficient, not very quickly, but probably, you will achieve much higher results than very fast people who change quickly but get bored faster, or whatever.
+Pavel Lebedev:  So I don't know how much time a person should spend. I don't know.
+Pavel Lebedev:  It depends on you. Again, I'm interested in your results and what you will have in your brain.
+Pavel Lebedev:  Is it possible to spend 1 day for tasks and 1 day for projects? No.
+Pavel Lebedev:  That's for sure. You won't be able to.
+Pavel Lebedev:  You won't get anything from this program. Formally, you can ask AI to generate you something and submit, but formally, yes.
+Pavel Lebedev:  But it's useless.
+Pavel Lebedev:  So I answered this question. I cannot answer.
+Pavel Lebedev:  I don't know how many people our company can recruit. So no.
+Pavel Lebedev:  Don't answer this. I don't get it.
+Pavel Lebedev:  Why do you write this? Why?
+Pavel Lebedev:  So what does it even mean? How you can— well, I don't know.
+Pavel Lebedev:  What can you do with such people? Okay.
+Pavel Lebedev:  Thank you very much for your questions. I answered this question.
+Pavel Lebedev:  I tried to explain why I don't can give you a number. Because this number doesn't exist.
+Pavel Lebedev:  So generally, we are looking for talented people. But we are not looking for 5 talented people, or 2 talented people, or 50 talented people, or 100 talented people.
+Pavel Lebedev:  Obviously, we will be happy to hire a lot of talented people. But first of all, there are not a lot of talented people there.
+Pavel Lebedev:  The number is limited. And the second, there are different situations.
+Pavel Lebedev:  Because you can be very talented, but you can be in the location where we need some additional things. For example, fluent English, right?
+Pavel Lebedev:  It can be a limitation. Obviously, we have a limitation in money.
+Pavel Lebedev:  We can propose you as a junior, obviously.
+Pavel Lebedev:  Okay. That's it.
+Pavel Lebedev:  I have to finish for today. If you have questions left, please send me this question to direct messages, or email, or you have chats.
+Pavel Lebedev:  So there are 3 channels of communication, at least, with me. Thank you very much.
+Pavel Lebedev:  Thank you very much for your time. Thank you for your questions.
+Pavel Lebedev:  And tomorrow, we'll talk about requirements. It's a very important question, and it's a very important topic.
+Pavel Lebedev:  And I believe it's one of the most underappreciated topics for young players. But, well, that will be tomorrow.
+Pavel Lebedev:  And the day after that, we will talk about C#. Obviously, if you're in the JavaScript group, you can also connect if you want.
+Pavel Lebedev:  Maybe you want to learn something new. I don't know.
+Pavel Lebedev:  Why not? So you have such possibilities.
+Pavel Lebedev:  There is no limitation. Thank you very much.
+Pavel Lebedev:  Again, well, I want to say see you tomorrow, but you will see me tomorrow. Well, if you really want, you can turn your camera on as well.
+Pavel Lebedev:  Thanks. Bye.
