@@ -1,4 +1,8 @@
 // create the web app
+using System.Runtime.InteropServices;
+using System.Security.Cryptography;
+using System.Text;
+
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 
@@ -37,21 +41,77 @@ string Rules(int numberOfMoves, int playerMove, int computerMove)
 
 }
 
-Console.WriteLine($"3,0,1 -> {Rules(3, 0, 1)}  (expected Lose)");
-Console.WriteLine($"3,0,2 -> {Rules(3, 0, 2)}  (expected Win)");
-Console.WriteLine($"3,1,0 -> {Rules(3, 1, 0)}  (expected Win)");
-Console.WriteLine($"3,2,1 -> {Rules(3, 2, 1)}  (expected Win)");
-Console.WriteLine($"3,2,0 -> {Rules(3, 2, 0)}  (expected Lose)");
-Console.WriteLine($"3,1,1 -> {Rules(3, 1, 1)}  (expected Draw)");
-Console.WriteLine($"5,0,2 -> {Rules(5, 0, 2)}  (expected Lose)");
-Console.WriteLine($"5,0,3 -> {Rules(5, 0, 3)}  (expected Win)");
-Console.WriteLine($"5,0,4 -> {Rules(5, 0, 4)}  (expected Win)");
-Console.WriteLine($"5,4,1 -> {Rules(5, 4, 1)}  (expected Lose)");
-Console.WriteLine($"5,4,2 -> {Rules(5, 4, 2)}  (expected Win)");
-Console.WriteLine($"7,0,3 -> {Rules(7, 0, 3)}  (expected Lose)");
-Console.WriteLine($"7,0,4 -> {Rules(7, 0, 4)}  (expected Win)");
-Console.WriteLine($"7,6,0 -> {Rules(7, 6, 0)}  (expected Lose)");
-Console.WriteLine($"7,0,6 -> {Rules(7, 0, 6)}  (expected Win)");
+// function takes a key (bytes) and a move name (text) and returns
+// HMAC as hex text\
+// key: byte[] = an array of bytes: 32 numbers, each 0-255. Random and secret.
+//      it's bytes, not text, because it comes straight from the random generator
+// message: the move name as normal text, e.g. "scissors"
+string HmacHex(byte[] key, string message)
+{
+    // text -> bytes (hashes only work on bytes): "Scissors" -> 8 bytes
+    byte[] messageBytes = Encoding.UTF8.GetBytes(message);
+
+    // mix key bytes + message bytes with the HMAC-SHA256 recipe -> always 32 bytes out
+    byte[] hmacBytes = HMACSHA256.HashData(key, messageBytes);
+
+    // 32 bytes -> 64 hex characters, so we can show it on the page
+    return Convert.ToHexStringLower(hmacBytes);
+}
+
+bool Verify(byte[] key, string computerMoveName, string hmacShown)
+{
+
+    string toCheckString = HmacHex(key, computerMoveName);
+    return toCheckString == hmacShown;
+
+
+}
+
+// --- a pretend round, to watch the idea work ---
+string computerMove = "Scissors";                    // 1. computer secretly picks
+byte[] key = RandomNumberGenerator.GetBytes(32);     //    and makes a fresh secret key
+string shownBefore = HmacHex(key, computerMove);     //    the locked box
+Console.WriteLine($"1. Computer shows HMAC: {shownBefore}");
+Console.WriteLine("2. Player picks Rock");
+Console.WriteLine($"3. Computer reveals: {computerMove}, key = {Convert.ToHexStringLower(key)}");
+Console.WriteLine($"4. Player checks:        {HmacHex(key, computerMove) == shownBefore}"); // True
+Console.WriteLine($"   If computer said Paper: {HmacHex(key, "Paper") == shownBefore}");    // False
+
+
+Console.WriteLine(Verify(key, "Scissors", shownBefore));
+Console.WriteLine(Verify(key, "Paper", shownBefore));
+
+// // fixed key 00 01 02 ... 1f (32 bytes), so the answer is always the same
+// byte[] testKey = Convert.FromHexString("000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f");
+// Console.WriteLine($"Rock  -> {HmacHex(testKey, "Rock")}");
+// Console.WriteLine("expect   acf30395d29454ad106c6291ea9760ab8be3ff5089d87ba300d72d002821c246");
+
+// // official test vector (RFC 4231, case 1): 20 bytes of 0x0b, message "Hi There"
+// byte[] rfcKey = Convert.FromHexString("0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b");
+// Console.WriteLine($"RFC   -> {HmacHex(rfcKey, "Hi There")}");
+// Console.WriteLine("expect   b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7");
+
+// // a fresh random key: different every run
+// byte[] randomKey = RandomNumberGenerator.GetBytes(32);
+// Console.WriteLine($"key   -> {Convert.ToHexStringLower(randomKey)}");
+// Console.WriteLine($"HMAC  -> {HmacHex(randomKey, "Rock")}");
+
+
+// Console.WriteLine($"3,0,1 -> {Rules(3, 0, 1)}  (expected Lose)");
+// Console.WriteLine($"3,0,2 -> {Rules(3, 0, 2)}  (expected Win)");
+// Console.WriteLine($"3,1,0 -> {Rules(3, 1, 0)}  (expected Win)");
+// Console.WriteLine($"3,2,1 -> {Rules(3, 2, 1)}  (expected Win)");
+// Console.WriteLine($"3,2,0 -> {Rules(3, 2, 0)}  (expected Lose)");
+// Console.WriteLine($"3,1,1 -> {Rules(3, 1, 1)}  (expected Draw)");
+// Console.WriteLine($"5,0,2 -> {Rules(5, 0, 2)}  (expected Lose)");
+// Console.WriteLine($"5,0,3 -> {Rules(5, 0, 3)}  (expected Win)");
+// Console.WriteLine($"5,0,4 -> {Rules(5, 0, 4)}  (expected Win)");
+// Console.WriteLine($"5,4,1 -> {Rules(5, 4, 1)}  (expected Lose)");
+// Console.WriteLine($"5,4,2 -> {Rules(5, 4, 2)}  (expected Win)");
+// Console.WriteLine($"7,0,3 -> {Rules(7, 0, 3)}  (expected Lose)");
+// Console.WriteLine($"7,0,4 -> {Rules(7, 0, 4)}  (expected Win)");
+// Console.WriteLine($"7,6,0 -> {Rules(7, 6, 0)}  (expected Lose)");
+// Console.WriteLine($"7,0,6 -> {Rules(7, 0, 6)}  (expected Win)");
 
 // start the server and wait for requests
 app.Run();
