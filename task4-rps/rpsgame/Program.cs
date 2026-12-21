@@ -12,6 +12,47 @@ app.UseDefaultFiles(); // when someone opens "/", look for index.html
 // this is the line that actually send index.thml
 app.UseStaticFiles(); // hand out files from the wwwroot folder as they are 
 
+
+// the rules function
+string Rules(int numberOfMoves, int playerMove, int computerMove)
+{
+    // returns "win", "lose", "draw" for the player
+
+    // steps = how far FORWARD I walk round the circle from MY move to the COMPUTER's move
+    // (a distance, not a position). Order matters: computer minus player.
+    // "+ numberOfMoves" adds one full lap so the number can't be negative
+    // (C#'s % keeps the minus sign; Python's doesn't).
+    int steps = (computerMove - playerMove + numberOfMoves) % numberOfMoves;
+
+    // half = how many moves beat me (and how many I beat): (n - 1) / 2,
+    // which for odd n is the same as n / 2 with int division (5 / 2 = 2)
+    int half = numberOfMoves / 2;
+    if (steps == 0) return "draw";
+
+    if (steps <= half) return "lose"; // computer is in the next half, pleayer loses
+
+    return "win"; // the computer is in the previous half, the player wins
+
+
+
+}
+
+Console.WriteLine($"3,0,1 -> {Rules(3, 0, 1)}  (expected Lose)");
+Console.WriteLine($"3,0,2 -> {Rules(3, 0, 2)}  (expected Win)");
+Console.WriteLine($"3,1,0 -> {Rules(3, 1, 0)}  (expected Win)");
+Console.WriteLine($"3,2,1 -> {Rules(3, 2, 1)}  (expected Win)");
+Console.WriteLine($"3,2,0 -> {Rules(3, 2, 0)}  (expected Lose)");
+Console.WriteLine($"3,1,1 -> {Rules(3, 1, 1)}  (expected Draw)");
+Console.WriteLine($"5,0,2 -> {Rules(5, 0, 2)}  (expected Lose)");
+Console.WriteLine($"5,0,3 -> {Rules(5, 0, 3)}  (expected Win)");
+Console.WriteLine($"5,0,4 -> {Rules(5, 0, 4)}  (expected Win)");
+Console.WriteLine($"5,4,1 -> {Rules(5, 4, 1)}  (expected Lose)");
+Console.WriteLine($"5,4,2 -> {Rules(5, 4, 2)}  (expected Win)");
+Console.WriteLine($"7,0,3 -> {Rules(7, 0, 3)}  (expected Lose)");
+Console.WriteLine($"7,0,4 -> {Rules(7, 0, 4)}  (expected Win)");
+Console.WriteLine($"7,6,0 -> {Rules(7, 6, 0)}  (expected Lose)");
+Console.WriteLine($"7,0,6 -> {Rules(7, 0, 6)}  (expected Win)");
+
 // start the server and wait for requests
 app.Run();
 
