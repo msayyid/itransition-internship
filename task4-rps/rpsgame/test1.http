@@ -1,0 +1,5 @@
+### play (step 1: just echo)
+POST http://localhost:5033/api/round/3ebe0612-3807-4a17-9fae-d6739434a44e/play
+Content-Type: application/json
+
+{ "move": 0 }

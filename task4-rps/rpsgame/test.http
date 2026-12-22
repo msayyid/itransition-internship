@@ -1,0 +1,5 @@
+### start a round
+POST http://localhost:5033/api/round
+Content-Type: application/json
+
+{ "moves": ["Rock", "Paper", "Scissors"]}

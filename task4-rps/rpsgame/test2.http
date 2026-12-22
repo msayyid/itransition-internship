@@ -1,0 +1,29 @@
+### start a round (good)
+POST http://localhost:5033/api/round
+Content-Type: application/json
+
+{ "moves": ["Rock", "Paper", "Scissors"] }
+
+### play (paste a fresh roundId)
+POST http://localhost:5033/api/round/1179dd72-ff53-4bf7-b7e8-1749da440124/play
+Content-Type: application/json
+
+{ "move": -1 }
+
+### bad: even number
+POST http://localhost:5033/api/round
+Content-Type: application/json
+
+{ "moves": ["Rock", "Paper", "Scissors", "Osiris"] }
+
+### bad: duplicate
+POST http://localhost:5033/api/round
+Content-Type: application/json
+
+{ "moves": ["Rock", "rock", "Paper"] }
+
+### bad: no moves at all
+POST http://localhost:5033/api/round
+Content-Type: application/json
+
+{ }

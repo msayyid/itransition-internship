@@ -2,6 +2,11 @@
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
+using System.Collections.Concurrent;
+using System.Runtime.Intrinsics.X86;
+using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using Microsoft.AspNetCore.Mvc;
 
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
@@ -58,63 +63,107 @@ string HmacHex(byte[] key, string message)
     return Convert.ToHexStringLower(hmacBytes);
 }
 
-bool Verify(byte[] key, string computerMoveName, string hmacShown)
+// bool Verify(byte[] key, string computerMoveName, string hmacShown)
+// {
+//     string toCheckString = HmacHex(key, computerMoveName);
+//     return toCheckString == hmacShown;
+// }
+
+// validate moves
+string? ValidateMoves(string[]? moves)
 {
+    if (moves is null || moves.Length < 3) return "Needs at least 3 moves";
 
-    string toCheckString = HmacHex(key, computerMoveName);
-    return toCheckString == hmacShown;
+    if (moves.Length % 2 == 0) return "Number of moves must be odd";
+
+    foreach(var move in moves)
+    {
+        if (string.IsNullOrWhiteSpace(move)) return "Move names can't be empty";
+    }
+
+    // compare names, ignoring capital letters
+    int uniqueCount = moves.Distinct(StringComparer.OrdinalIgnoreCase).Count();
+    if (uniqueCount != moves.Length) return "Move names must be different";
+    return null;
+    
+} 
+
+var rounds = new ConcurrentDictionary<Guid, Round>();
+
+// start endpoint
+// start a round: the browser sends the move; the server secretly picks its move,
+// makes a fresh key, and sends back ONLY the round id adn the HMAC
+app.MapPost("/api/round", (StartRequest request) =>
+{
+    
+    string[] moves = request.Moves;
+    var error = ValidateMoves(moves);
+    if (error != null)
+    {
+        return Results.BadRequest(error);
+    }
+
+    // the computer picks a random position: 0, 1 or 2
+    int computerMove = RandomNumberGenerator.GetInt32(moves.Length);
+
+    // make a new secret key
+    byte[] key = RandomNumberGenerator.GetBytes(32); 
+
+    // lock the computer's move name in the box
+    string hmac = HmacHex(key, moves[computerMove]);
+
+    Guid roundId = Guid.NewGuid(); // unique random id
+    rounds[roundId] = new Round(moves, computerMove, key);
+
+    return Results.Ok(new {roundId, hmac});
+});
 
 
-}
+// play endpoint 
+app.MapPost("/api/round/{roundId}/play", (Guid roundId, PlayRequest request) =>
+{
+    var found = rounds.TryRemove(roundId, out Round? round);
+    if (!found)
+    {
+        return Results.NotFound("Round not found or already played");
+    }
 
-// --- a pretend round, to watch the idea work ---
-string computerMove = "Scissors";                    // 1. computer secretly picks
-byte[] key = RandomNumberGenerator.GetBytes(32);     //    and makes a fresh secret key
-string shownBefore = HmacHex(key, computerMove);     //    the locked box
-Console.WriteLine($"1. Computer shows HMAC: {shownBefore}");
-Console.WriteLine("2. Player picks Rock");
-Console.WriteLine($"3. Computer reveals: {computerMove}, key = {Convert.ToHexStringLower(key)}");
-Console.WriteLine($"4. Player checks:        {HmacHex(key, computerMove) == shownBefore}"); // True
-Console.WriteLine($"   If computer said Paper: {HmacHex(key, "Paper") == shownBefore}");    // False
+    if (request.Move < 0 || request.Move >= round.Moves.Length)
+    {
+        return Results.BadRequest("Invalid move");
+    }
 
-
-Console.WriteLine(Verify(key, "Scissors", shownBefore));
-Console.WriteLine(Verify(key, "Paper", shownBefore));
-
-// // fixed key 00 01 02 ... 1f (32 bytes), so the answer is always the same
-// byte[] testKey = Convert.FromHexString("000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f");
-// Console.WriteLine($"Rock  -> {HmacHex(testKey, "Rock")}");
-// Console.WriteLine("expect   acf30395d29454ad106c6291ea9760ab8be3ff5089d87ba300d72d002821c246");
-
-// // official test vector (RFC 4231, case 1): 20 bytes of 0x0b, message "Hi There"
-// byte[] rfcKey = Convert.FromHexString("0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b");
-// Console.WriteLine($"RFC   -> {HmacHex(rfcKey, "Hi There")}");
-// Console.WriteLine("expect   b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7");
-
-// // a fresh random key: different every run
-// byte[] randomKey = RandomNumberGenerator.GetBytes(32);
-// Console.WriteLine($"key   -> {Convert.ToHexStringLower(randomKey)}");
-// Console.WriteLine($"HMAC  -> {HmacHex(randomKey, "Rock")}");
+    string result = Rules(round.Moves.Length, request.Move, round.ComputerMove);
+    var computerMove = round.Moves[round.ComputerMove];
+    
+    return Results.Ok(new{ computerMove, result, key = Convert.ToHexStringLower(round.Key)});
+});
 
 
-// Console.WriteLine($"3,0,1 -> {Rules(3, 0, 1)}  (expected Lose)");
-// Console.WriteLine($"3,0,2 -> {Rules(3, 0, 2)}  (expected Win)");
-// Console.WriteLine($"3,1,0 -> {Rules(3, 1, 0)}  (expected Win)");
-// Console.WriteLine($"3,2,1 -> {Rules(3, 2, 1)}  (expected Win)");
-// Console.WriteLine($"3,2,0 -> {Rules(3, 2, 0)}  (expected Lose)");
-// Console.WriteLine($"3,1,1 -> {Rules(3, 1, 1)}  (expected Draw)");
-// Console.WriteLine($"5,0,2 -> {Rules(5, 0, 2)}  (expected Lose)");
-// Console.WriteLine($"5,0,3 -> {Rules(5, 0, 3)}  (expected Win)");
-// Console.WriteLine($"5,0,4 -> {Rules(5, 0, 4)}  (expected Win)");
-// Console.WriteLine($"5,4,1 -> {Rules(5, 4, 1)}  (expected Lose)");
-// Console.WriteLine($"5,4,2 -> {Rules(5, 4, 2)}  (expected Win)");
-// Console.WriteLine($"7,0,3 -> {Rules(7, 0, 3)}  (expected Lose)");
-// Console.WriteLine($"7,0,4 -> {Rules(7, 0, 4)}  (expected Win)");
-// Console.WriteLine($"7,6,0 -> {Rules(7, 6, 0)}  (expected Lose)");
-// Console.WriteLine($"7,0,6 -> {Rules(7, 0, 6)}  (expected Win)");
+// Console.WriteLine(ValidateMoves(["Rock", "Paper", "Scissors"]) ?? "OK");
+// Console.WriteLine(ValidateMoves(["Rock", "Paper"]) ?? "OK");
+// Console.WriteLine(ValidateMoves([]) ?? "OK");
+// Console.WriteLine(ValidateMoves(["Rock", "Paper", "Scissors", "Osiris"]) ?? "OK");
+// Console.WriteLine(ValidateMoves(["Rock", " ", "Paper"]) ?? "OK");
+// Console.WriteLine(ValidateMoves(["Rock", "rock", "Paper"]) ?? "OK");
+// Console.WriteLine(ValidateMoves(["Rock", "Paper", "Scissors", "Osiris", "Fire"]) ?? "OK");
 
 // start the server and wait for requests
 app.Run();
+
+record StartRequest(string[] Moves); // this tells ASP.NET:
+// "the letter has one field called Moves, and it's a list of strings".
+// ASP.NET then reads the JSON and fills it in for us, so 
+// request.Moves is ["Rock", "Paper", "Scissors"].
+// a record describes the shape of some data
+
+// the shape of what we keep for one game
+// moves, computer move, key
+record Round(string[] Moves, int ComputerMove, byte[] Key);
+
+record PlayRequest(int Move);
+
+
 
 //
 
