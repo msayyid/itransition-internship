@@ -1,30 +1,37 @@
-<!doctype html>                  <!-- "this is modern HTML" (always the first line, copy it) -->
-<html lang="en">                 <!-- the whole page starts here; lang = page language (English) -->
-<head>                           <!-- HEAD = information ABOUT the page; nothing here is drawn -->
-  <meta charset="utf-8">         <!-- the text in this file is stored as UTF-8 bytes -->
+<!doctype html>                 
+<html lang="en">             
+<head>                 
+  <meta charset="utf-8">    
   <meta name="viewport" content="width=device-width, initial-scale=1">  <!-- fit phone screens -->
   <title>Rock Paper Scissors</title>   <!-- text on the browser tab -->
-  <!-- load Bootstrap's CSS file (styles written by someone else) from a CDN -->
+  <!-- load Bootstrap's CSS file from a CDN -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-dark text-light">  <!-- BODY = what you SEE; dark background, light text -->
   <div class="container py-5 text-center">  <!-- a box that groups the content: centred, padding top/bottom -->
     <h1 class="display-4">Rock · Paper · Scissors</h1>  <!-- biggest heading, made extra large -->
       <button class="btn btn-outline-light mb-4" data-bs-toggle="modal" data-bs-target="#settingsModal">Settings</button>
-    <!-- <p class="lead">Coming soon...</p>                  a paragraph, slightly bigger intro style -->
-     <p class="mb-1">The computer has chosen. Its move is loced in this HMAC:</p>
+    <div class="card bg-secondary bg-opacity-25 border-light text-light p-4">
+     <p class="mb-1">The computer has chosen. Its move is locked in this HMAC:</p>
      <code id="hmac" class="text-break">loading...</code>
+    <h5 class="mt-4 mb-0">Choose your move:</h5>
      <!-- one button per move: javascript fills this box from the moves list-->
     <div id="moveButtons" class="d-flex flex-wrap justify-content-center gap-2 my-4"></div>
 
      <!-- filled in by play(): what the computer chose and who won -->
     <p id="outcome" class="fs-3"></p>
 
+    <div id="fairness" class="d-none">
     <!-- filled in by play(): the revealed key, so the player can check the HMAC -->
     <p class="mb-1">Key (hex):</p>
+    
     <code id="key" class="text-break"></code>
+    <p class="small text-secondary mt-2">To check the computer played fair: paste the key (as HEX) and the computer's move into any
+  HMAC-SHA256 calculator. The result must equal the HMAC shown before you chose.</p>
+    </div>
     <div class="mt-3">
-      <button id="playAgain" class="btn btn-outline-light mt-3" onclick="startRound()">Play again</button>
+      <button id="playAgain" class="btn btn-outline-light" onclick="startRound()">Play again</button>
+    </div>
     </div>
 
   
@@ -42,6 +49,12 @@
         <div class="modal-body">
           <!-- read message when teh list isn't valid; empty otherwise-->
           <div id="settingsError" class="text-danger small mb-2"></div>
+          <p class="text-secondary small">
+            The order of moves matters. Each move beats the previous half
+            of the other moves and loses to the next half. The list works
+            like a circle, so the last move connects back to the first.
+          </p>
+
            <!-- one row per move: filled by drawSettingsList() each tim the dialog opens -->
           <div id="movesList"></div>
           <button type="button" class="btn btn-outline-light btn-sm" id="addMove"> + Add move</button>
@@ -72,6 +85,7 @@
       // clear
       document.getElementById("outcome").textContent = "";
       document.getElementById("key").textContent = "";
+      document.getElementById("fairness").classList.add("d-none");
       document.getElementById("hmac").textContent = "loading...";
       // send the letter: POST /api/round, body = our moves as JSON text
       // (headers describe what we send: this body is JSON)
@@ -117,8 +131,19 @@
 
       const data = await response.json();
       document.getElementById("key").textContent = data.key;
+      document.getElementById("fairness").classList.remove("d-none");
+
+      const outcome = document.getElementById("outcome");
       document.getElementById("outcome").textContent = 
         `You chose ${moves[index]}, computer chose ${data.computerMove}: ${data.result}`;
+
+      if (data.result === "win") {
+        outcome.className = "fs-3 text-success";
+      } else if (data.result === "lose") {
+        outcome.className = "fs-3 text-danger";
+      } else {
+        outcome.className = "fs-3 text-warning";
+      }
       setMovesDisabled(true);
       
     }
@@ -126,19 +151,6 @@
 
     // the settings function
     function drawSettingsList() {
-      // const list = document.getElementById("movesList"); // find the box
-      // list.innerHTML = ""; // empty the box (remove the old rows)
-
-      // moves.forEach((name) => { // for each move name
-      //   const row = document.createElement("div"); // make a row
-      //   row.className = "input-group mb-2"; // bootstrap row style
-
-      //   const input = document.createElement("input"); // make a text box
-      //   input.className = "form-control"; // bootstrap text-box style
-      //   input.value = name; // put the move's name inside
-
-      //   row.appendChild(input); // text box goes into the row
-      //   list.appendChild(row); // row goes into the list
       const movesList = document.getElementById("movesList");
       movesList.innerHTML = "";
 
@@ -213,7 +225,8 @@
       moves = names;
       drawMoveButtons();
       startRound();
-      document.activeElement.blur();
+      // document.activeElement.blur();
+      
       bootstrap.Modal.getInstance(document.getElementById("settingsModal")).hide();
     }
 
@@ -243,7 +256,6 @@
     drawMoveButtons();
     // start the first round as soon as the page open
     startRound();
-    // setMovesDisabled(false);
     new Sortable(document.getElementById("movesList"), {handle: ".drag-handle", animation: 150});
 
     document.getElementById("settingsModal").addEventListener("show.bs.modal", drawSettingsList);
@@ -251,7 +263,10 @@
       const name = randomNiceName();
       if (name !== null) addRow(name);
     };
-    // setMovesDisabled(true);
+    document.getElementById("settingsModal").addEventListener("hide.bs.modal", () => document.activeElement.blur());
   </script>
 </body>
 </html>
+
+
+
