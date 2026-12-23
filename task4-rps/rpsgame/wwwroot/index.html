@@ -10,6 +10,7 @@
 <body class="bg-dark text-light">  <!-- BODY = what you SEE; dark background, light text -->
   <div class="container py-5 text-center">  <!-- a box that groups the content: centred, padding top/bottom -->
     <h1 class="display-4">Rock · Paper · Scissors</h1>  <!-- biggest heading, made extra large -->
+      <button class="btn btn-outline-light mb-4" data-bs-toggle="modal" data-bs-target="#settingsModal">Settings</button>
     <!-- <p class="lead">Coming soon...</p>                  a paragraph, slightly bigger intro style -->
      <p class="mb-1">The computer has chosen. Its move is loced in this HMAC:</p>
      <code id="hmac" class="text-break">loading...</code>
@@ -29,6 +30,34 @@
   
      
   </div>
+
+    <!-- the settings dialog: hidden until the Settings button opens it -->
+  <div class="modal fade" id="settingsModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content bg-dark text-light">
+        <div class="modal-header">
+          <h5 class="modal-title">Settings: moves</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <!-- read message when teh list isn't valid; empty otherwise-->
+          <div id="settingsError" class="text-danger small mb-2"></div>
+           <!-- one row per move: filled by drawSettingsList() each tim the dialog opens -->
+          <div id="movesList"></div>
+          <button type="button" class="btn btn-outline-light btn-sm" id="addMove"> + Add move</button>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" id="applySettings">Apply</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- bootstrap's javascript: makes dialogs open and close-->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- SortableJS: makes lists drag and drop -->
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
   <script>
     // the moves for this game (the settings dialog will change these later)
     let moves = ["Rock", "Paper", "Scissors"];
@@ -92,9 +121,106 @@
       
     }
 
+
+    // the settings function
+    function drawSettingsList() {
+      // const list = document.getElementById("movesList"); // find the box
+      // list.innerHTML = ""; // empty the box (remove the old rows)
+
+      // moves.forEach((name) => { // for each move name
+      //   const row = document.createElement("div"); // make a row
+      //   row.className = "input-group mb-2"; // bootstrap row style
+
+      //   const input = document.createElement("input"); // make a text box
+      //   input.className = "form-control"; // bootstrap text-box style
+      //   input.value = name; // put the move's name inside
+
+      //   row.appendChild(input); // text box goes into the row
+      //   list.appendChild(row); // row goes into the list
+      const movesList = document.getElementById("movesList");
+      movesList.innerHTML = "";
+
+      moves.forEach(name => addRow(name));
+    }
+    
+
+    // add row
+    function addRow(name) {
+      const movesList = document.getElementById("movesList");
+
+      const row = document.createElement("div");
+      row.className = "input-group mb-2";
+
+      // create dragging handle
+      const handle = document.createElement("span");
+      handle.className = "input-group-text drag-handle"; // bootstrap's styling and allows SortableJS to identify the draggable handle
+      handle.textContent = "☰";
+      handle.style.cursor = "grab"; // mouse cursor to anopne hand when hovering
+
+      // create input
+      const input = document.createElement("input");
+      input.type = "text";
+      input.className = "form-control";
+      input.value = name;
+
+
+      // create delete button
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.className = "btn btn-outline-danger";
+      deleteButton.textContent = "✕";
+      deleteButton.onclick = () => row.remove();
+      
+      // append elements
+      row.appendChild(handle);
+      row.appendChild(input);
+      row.appendChild(deleteButton);
+      movesList.appendChild(row);
+      
+    }
+
+    // read the names from the dialog's text boxes, in their current (dragged) order
+    function getDraftNames() {
+      return [...document.querySelectorAll("#movesList input")] // all text boxes in the list
+        .map(input => input.value.trim()); // text, spaces trimmed
+    }
+
+    // validate names
+    function validateNames(names) {
+      if (names.length < 3) return "need at least 3 moves";
+      if (names.length % 2 === 0) return "number of moves must be odd";
+      for (const name of names) if (name === "") return "move names can't be empty";
+      if (new Set(names.map(n => n.toLowerCase())).size < names.length) return "moves names must be different";
+      return null;
+
+    }
+
+    // turn all move buttons off
+    function setMovesDisabled(disabled) {
+      document.querySelectorAll("#moveButtons button").forEach(button => button.disabled = disabled);
+    }
+
+    document.getElementById("applySettings").onclick = () => {
+      const names = getDraftNames();
+      const error = validateNames(names);
+      document.getElementById("settingsError").textContent = error ?? "";
+      if (error) return;
+      // console.log("valid:", names);
+      moves = names;
+      drawMoveButtons();
+      startRound();
+      document.activeElement.blur();
+      bootstrap.Modal.getInstance(document.getElementById("settingsModal")).hide();
+    }
     drawMoveButtons();
     // start the first round as soon as the page open
     startRound();
+    setMovesDisabled(false);
+    new Sortable(document.getElementById("movesList"), {handle: ".drag-handle", animation: 150});
+
+    document.getElementById("settingsModal").addEventListener("show.bs.modal", drawSettingsList);
+    document.getElementById("addMove").onclick = () => addRow("New move");
+    setMovesDisabled(true);
   </script>
 </body>
 </html>
