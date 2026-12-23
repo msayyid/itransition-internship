@@ -10,8 +10,91 @@
 <body class="bg-dark text-light">  <!-- BODY = what you SEE; dark background, light text -->
   <div class="container py-5 text-center">  <!-- a box that groups the content: centred, padding top/bottom -->
     <h1 class="display-4">Rock · Paper · Scissors</h1>  <!-- biggest heading, made extra large -->
-    <p class="lead">Coming soon...</p>                  <!-- a paragraph, slightly bigger intro style -->
-    <button class="btn btn-success btn-lg">Test button</button>  <!-- Bootstrap button: green, large -->
+    <!-- <p class="lead">Coming soon...</p>                  a paragraph, slightly bigger intro style -->
+     <p class="mb-1">The computer has chosen. Its move is loced in this HMAC:</p>
+     <code id="hmac" class="text-break">loading...</code>
+     <!-- one button per move: javascript fills this box from the moves list-->
+    <div id="moveButtons" class="d-flex flex-wrap justify-content-center gap-2 my-4"></div>
+
+     <!-- filled in by play(): what the computer chose and who won -->
+    <p id="outcome" class="fs-3"></p>
+
+    <!-- filled in by play(): the revealed key, so the player can check the HMAC -->
+    <p class="mb-1">Key (hex):</p>
+    <code id="key" class="text-break"></code>
+    <div class="mt-3">
+      <button id="playAgain" class="btn btn-outline-light mt-3" onclick="startRound()">Play again</button>
+    </div>
+
+  
+     
   </div>
+  <script>
+    // the moves for this game (the settings dialog will change these later)
+    let moves = ["Rock", "Paper", "Scissors"];
+
+    // the current round's ticket; we'll need it whent he player clicks a move
+    let roundId = null;
+
+    // ask the server to start a round, then show the HMAC on the page
+    // it runs in the browser and sends a request to the server's start endpoing
+    async function startRound() {
+
+      // clear
+      document.getElementById("outcome").textContent = "";
+      document.getElementById("key").textContent = "";
+      document.getElementById("hmac").textContent = "loading...";
+      // send the letter: POST /api/round, body = our moves as JSON text
+      // (headers describe what we send: this body is JSON)
+      const response = await fetch("/api/round", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({moves: moves}) // the letter, as JSON text
+      });
+
+      // wait for the answer and read it as an object {roundId, hmac}
+      const data = await response.json(); // the answer: {roundId, hmac}
+
+      roundId = data.roundId; // keep the ticket for later when the player clicks a move
+      // find the element tagged id="hmac" and replace "loading..." with the hmac
+
+      // find the element tagged id="hmac" and replace "loading..." with the HMAC
+      document.getElementById("hmac").textContent = data.hmac // show the box
+    }
+
+
+    // drow one button per mvoe inside <div id"movebuttons">
+    function drawMoveButtons() {
+      const box = document.getElementById("moveButtons");
+      box.innerHTML = ""; // remove old buttons (moves change in the game)
+
+      moves.forEach((name, index) => { // for each move: its name and its position
+        const button = document.createElement("button"); // make a new button element
+        button.className = "btn btn-primary btn-lg"; // bottstrap look
+        button.textContent = name; // the lable, "Rock"
+        button.onclick = () => play(index); // when clicked LATER, play this position
+        box.appendChild(button); // put the button on the page
+      });
+    }
+
+    // play the round: send my move + ticket, then show the result and the key
+    async function play(index) {
+      const response = await fetch(`/api/round/${roundId}/play`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({move: index})
+      });
+
+      const data = await response.json();
+      document.getElementById("key").textContent = data.key;
+      document.getElementById("outcome").textContent = 
+        `You chose ${moves[index]}, computer chose ${data.computerMove}: ${data.result}`;
+      
+    }
+
+    drawMoveButtons();
+    // start the first round as soon as the page open
+    startRound();
+  </script>
 </body>
 </html>
