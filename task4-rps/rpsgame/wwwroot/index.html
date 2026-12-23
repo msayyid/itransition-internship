@@ -89,6 +89,7 @@
 
       // find the element tagged id="hmac" and replace "loading..." with the HMAC
       document.getElementById("hmac").textContent = data.hmac // show the box
+      setMovesDisabled(false);
     }
 
 
@@ -118,6 +119,7 @@
       document.getElementById("key").textContent = data.key;
       document.getElementById("outcome").textContent = 
         `You chose ${moves[index]}, computer chose ${data.computerMove}: ${data.result}`;
+      setMovesDisabled(true);
       
     }
 
@@ -200,6 +202,8 @@
       document.querySelectorAll("#moveButtons button").forEach(button => button.disabled = disabled);
     }
 
+    
+
     document.getElementById("applySettings").onclick = () => {
       const names = getDraftNames();
       const error = validateNames(names);
@@ -212,15 +216,42 @@
       document.activeElement.blur();
       bootstrap.Modal.getInstance(document.getElementById("settingsModal")).hide();
     }
+
+    // names for newly added moves (task: random "nice" names, never "Untitled move 1")
+    const NICE_NAMES = [
+      "Osiris", "Fire", "Borg", "Thunder", "Shadow", "Phoenix", "Dragon", "Lightning", "Ice", "Storm",
+      "Titan", "Viper", "Comet", "Anubis", "Kraken", "Raven", "Wolf", "Tiger", "Falcon", "Meteor",
+      "Volcano", "Tornado", "Ghost", "Wizard", "Knight", "Samurai", "Ninja", "Pirate", "Robot", "Zeus",
+      "Thor", "Odin", "Hydra", "Medusa", "Sphinx", "Golem", "Cyclone", "Eclipse", "Nova", "Blizzard",
+      "Lava", "Quartz", "Ember", "Frost", "Glacier", "Mammoth", "Griffin", "Minotaur", "Yeti", "Vortex"
+    ];
+
+    function randomNiceName() {
+      const taken = [];
+      const names = getDraftNames();
+      for (const name of names) taken.push(name.toLowerCase());
+
+      // keep the names that are not in taken
+      const available = NICE_NAMES.filter(name => !taken.includes(name.toLowerCase()));
+
+      if (available.length === 0) return null;
+
+      const index = Math.floor(Math.random() * available.length);
+      return available[index];
+
+    }
     drawMoveButtons();
     // start the first round as soon as the page open
     startRound();
-    setMovesDisabled(false);
+    // setMovesDisabled(false);
     new Sortable(document.getElementById("movesList"), {handle: ".drag-handle", animation: 150});
 
     document.getElementById("settingsModal").addEventListener("show.bs.modal", drawSettingsList);
-    document.getElementById("addMove").onclick = () => addRow("New move");
-    setMovesDisabled(true);
+    document.getElementById("addMove").onclick = () => {
+      const name = randomNiceName();
+      if (name !== null) addRow(name);
+    };
+    // setMovesDisabled(true);
   </script>
 </body>
 </html>
