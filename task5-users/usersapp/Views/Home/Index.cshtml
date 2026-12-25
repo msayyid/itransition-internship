@@ -1,0 +1,33 @@
+﻿@model List<string>    
+    @* this view recevies a list of strings form the controller *@
+
+
+@{
+    ViewData["Title"] = "Home Page";  // text for the browser tab (the layout uses it)
+}
+
+<h1 class="display-6 mb-4">Users</h1>
+
+<table class="table table-striped">
+    <thead> <!-- the header part of the table -->
+        <tr> <!-- one row -->
+            <th>Name</th>   <!-- one header cell -->
+            <th>Length</th>
+        </tr>
+    </thead>
+    <tbody> <!-- the body part: the data rows -->
+        @foreach (var name in Model) // blcok of plain c#
+        {
+            <tr>
+                <td>@name</td> <!-- one data cell : prints the name -->
+                <td>@name.Length</td>
+            </tr>
+        }
+
+    </tbody>
+</table>
+
+@* <div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div> *@
