@@ -1,5 +1,8 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using usersapp.Data;
+using usersapp.Models;
+using usersapp.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +16,12 @@ builder.Services.AddControllersWithViews();
 // (from user-secrets on my Mac, from an environment on Render)
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// register UserService with DI
+builder.Services.AddScoped<UserService>();
+
+// register password hasher with DI container
+builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>(); // when asked for IPasswordHashwer, give PasswordHasher
 
 var app = builder.Build();
 
