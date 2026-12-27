@@ -3,10 +3,15 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using usersapp.Models;
 using usersapp.Services;
+using usersapp.Enums;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication;
 namespace usersapp.Controllers;
 
 // MVC controller: "Controller" (not ControllerBase) because it returns pages
-// no [Route]: the default route in Program.cs maps /Account/Register here
+// no [Route]: the default route in Program.cs maps /Account/Register here, sends
+// /Account/Register -> Register() and /Account/Login -> Login() in this class
 public class AccountController : Controller
 {
     private readonly UserService _service;
@@ -16,7 +21,10 @@ public class AccountController : Controller
     {
         _service = service;
     }
+
+
     // GET /Account/Register: Show the empty sign-up form
+    [HttpGet]
     public IActionResult Register()
     {
         return View(); // Views/Account/Register.cshtml, no data
@@ -25,6 +33,8 @@ public class AccountController : Controller
     // post action
     // /Account/Register: the form was submitted
     [HttpPost]
+
+    // refuse the POST unless it carries the hidden token from OUR form
     [ValidateAntiForgeryToken] // the hidden token must match: the form came from our page
     // the <form asp-action=...> secretly adds a hidden
     // random token to the form. this attribute checks that the POST carries it.
@@ -46,8 +56,9 @@ public class AccountController : Controller
         // Content() = plain text answer; temporary
         // return Content(registered ? "Saved!" : "E-mail already registered");
 
-        if (!registered)
+        if (!registered) // fasle = the database's unique index refused this e-mail
         {
+            // key "Email" -> the message appears under the email box
             ModelState.AddModelError(nameof(model.Email), "This e-mail is already registered.");
             return View(model); // back to the form, red message under the email. STOP here
 
@@ -57,6 +68,67 @@ public class AccountController : Controller
         // that page reads it, and it's gone. ViewData wouldn't survive the redirect
         TempData["Message"] = "Registration successful! Please check your e-mail to confirm your account";
         return RedirectToAction("Index", "Home");  // later -> login page
+    }
+
+
+    // GET login
+    public IActionResult Login()
+    {
+        return View(); // take us to login page
+    }
+
+    // POST login
+    [HttpPost]
+    [ValidateAntiForgeryToken] // same protection as register: the POST must come from our form
+    public async Task<IActionResult> Login(LoginViewModel model)
+    {
+        if (!ModelState.IsValid) return View(model);
+
+        var user = await _service.CheckPasswordAsync(model.Email, model.Password);
+
+        if (user is null)
+        {
+            ModelState.AddModelError("", "Wrong e-mail or password."); // the first argument: where the message goes
+            // "" -> about the whole form => it shows in the asp-validation-summy box at the top
+            return View(model); // 
+        }
+
+        if (user.Status == UserStatus.Blocked)
+        {
+            ModelState.AddModelError("", "Your account is blocked");
+            return View(model);
+        }
+
+        // save now as the last login time (the table will show and sort by it)
+        await _service.UpdateLastLoginAsync(user);
+
+        // sign in: give the wristband
+        // what the wristband says about this user (claims)
+        // one line printed on the wristband
+        // each Claim = (type, value); values are always text, hence Id.ToString().
+        var claims = new List<Claim> // ??
+        {
+            new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()), // the user's id
+            new Claim(ClaimTypes.Name, user.Name),
+            new Claim(ClaimTypes.Email, user.Email)
+        };
+
+        // the wristband itself: those lines + who issued it
+        var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+
+        // the person wearing the wristband
+        var principal = new ClaimsPrincipal(identity);
+
+
+        // create the signed cookie and send it to the browser
+        // seal it: encrypt + sign in ino the .AspNetCore.Cookies cookie and attach it
+        // to this response. from the next request on, the browser sends it back by itself
+        // and UseAuthentication turns it back into "User"
+        await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
+
+        TempData["Message"] = $"Welcome, {user.Name}!";
+        return RedirectToAction("Index", "Home"); // later the users table
+
     }
 }
 

@@ -1,0 +1,41 @@
+@model LoginViewModel 
+                        @* the type of data this page works with *@
+                         
+@{ ViewData["Title"] = "Sign in"; } @* browser-tab title, used by _Layout *@
+
+@* Bootstrap grid: one narrow column in the middle *@
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+        <h1 class="h3 mb-4">Sign in</h1>
+
+        @* sent as a POST to /Account/Login; asp-action also adds the hidden anti-forgery token*@
+        <form asp-action="Login" method="post"> <!-- the form is sent as a POST to /Account/Register-->
+            <!-- general errors (erros with key "") (wrong e-mail or password, blocked) appear here -->
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
+
+            <div class="mb-3">
+                @* asp-for="Email" fills in for/id/name/type from the view model's email property*@
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label"></label>
+                <input asp-for="Password" class="form-control" />
+                <span asp-validation-for="Password" class="text-danger small"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Sign in</button>
+            
+            <p class="text-center small mt-3">
+                Don't have an account? <a asp-action="Register">Sign up</a>
+            </p>
+        </form>
+    </div>
+</div>
+
+@* loads the jQuery validation scripts, so red messges appear before the form is even sent*@
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

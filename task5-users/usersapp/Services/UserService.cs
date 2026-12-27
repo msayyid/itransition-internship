@@ -5,9 +5,12 @@ using usersapp.Models;
 using usersapp.Enums;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
+using System.Runtime.CompilerServices;
 
 namespace usersapp.Services;
 
+// all the talk to the database about users logic lives here, so the controlelr stays short
+// registered as Scoped: one UserService (and one AppDbContext) per request
 public class UserService
 {
     private readonly AppDbContext _context; // the database (one per request, from DI)
@@ -22,14 +25,9 @@ public class UserService
     public async Task<bool> RegisterAsync(string name, string email, string password)
     {
         // same rules on every computer 
+        // clean the input
         email = email.Trim().ToLowerInvariant();
         name = name.Trim();
-        // User newUser = new();
-        // newUser.Email = email;
-        // newUser.Name = name;
-        // newUser.Status = UserStatus.Unverified;
-        // newUser.RegisteredAt = DateTime.UtcNow;
-        // newUser.PasswordHash = _passwordHasher.HashPassword(newUser, password);
 
         var newUser = new User
         {
@@ -39,6 +37,7 @@ public class UserService
             RegisteredAt = DateTime.UtcNow
         };
 
+        // store only the hash, never the password itself
         newUser.PasswordHash = _passwordHasher.HashPassword(newUser, password);
         _context.Users.Add(newUser);
 
@@ -54,5 +53,34 @@ public class UserService
             return false;
         }
     
+    }
+
+
+    // check password
+    // returns the user if the email exists and the password is right; otherwise null
+    // the caller can't tell which part was wrong, on purpose
+    public async Task<User?> CheckPasswordAsync(string email, string password)
+    {
+        email = email.Trim().ToLowerInvariant();
+        var user = await _context.Users.FirstOrDefaultAsync(u => u.Email == email);
+        if (user is null) return null;
+
+        // check the password
+        // this hashes the typed password the same way and compares the result with the saved hash
+        // nobody every "un-hashes" anything
+        var result = _passwordHasher.VerifyHashedPassword(user, user.PasswordHash, password);
+        if (result == PasswordVerificationResult.Failed) return null;
+        return user;
+
+    }
+
+    // update last login
+    // saves "now" as the user's last login time
+    // returns Task (not Task<bool>): a job to wait for, with no answer to hand back
+    public async Task UpdateLastLoginAsync(User user) // i didn't know what to return in here
+    {
+        user.LastLoginAt = DateTime.UtcNow;
+        await _context.SaveChangesAsync();
+        return;
     }
 }

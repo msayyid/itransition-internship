@@ -3,11 +3,14 @@ using Microsoft.EntityFrameworkCore;
 using usersapp.Data;
 using usersapp.Models;
 using usersapp.Services;
+using Microsoft.AspNetCore.Authentication.Cookies;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// ======= 1: services = the toolbox DI hands out =======
+
 // Add services to the container.
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(); // mvc: controllers + Razor views
 
 
 // Register AppDbContext with DI (as Scoped: one per request).
@@ -23,7 +26,16 @@ builder.Services.AddScoped<UserService>();
 // register password hasher with DI container
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>(); // when asked for IPasswordHashwer, give PasswordHasher
 
+
+// cookie login: after a correct password, the browser keeps a signed "wristband" cookie
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Account/Login"; // [Authorize] pages send visitors without a wristband here
+    });
 var app = builder.Build();
+
+// ===== 2: the pipeline = checkpoints every request passes, top to bottom ======
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
@@ -34,12 +46,15 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-app.UseRouting();
+app.UseRouting(); // 1. which action does this URL go to?
 
-app.UseAuthorization();
+app.UseAuthentication(); // 2. who are you? (opens the cookie, fills "User")
+app.UseAuthorization(); // 3. are you allowed in? (check [Authorize])
 
-app.MapStaticAssets();
+app.MapStaticAssets(); // files from wwwroot: css, js, Bootstrap
 
+
+// the default route: /Account/Login -> AccountController.Login(); nothing typed -> Home/Index
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
