@@ -6,6 +6,9 @@ using usersapp.Enums;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using System.Runtime.CompilerServices;
+using Microsoft.EntityFrameworkCore.Internal;
+using System.Diagnostics.CodeAnalysis;
+using System.Security.Cryptography;
 
 namespace usersapp.Services;
 
@@ -21,8 +24,9 @@ public class UserService
         _context = context;
         _passwordHasher = passwordHasher;
     }
-
-    public async Task<bool> RegisterAsync(string name, string email, string password)
+    
+    // returns confirmation token or null (email already taken)
+    public async Task<string?> RegisterAsync(string name, string email, string password)
     {
         // same rules on every computer 
         // clean the input
@@ -34,7 +38,10 @@ public class UserService
             Name = name,
             Email = email,
             Status = UserStatus.Unverified,
-            RegisteredAt = DateTime.UtcNow
+            RegisteredAt = DateTime.UtcNow,
+
+            // random secret for the confirmation link: 32 random bytes -> 64 hex chracters
+            ConfirmationToken = Convert.ToHexString(RandomNumberGenerator.GetBytes(32))
         };
 
         // store only the hash, never the password itself
@@ -44,13 +51,14 @@ public class UserService
         try
         {
             await _context.SaveChangesAsync();
-            return true;
+            // return true;
+            return newUser.ConfirmationToken;
         }
         // if saving failed; when () -> but only if this condition is true. Otherwise let the error crash, so real bugs stay visible
         catch (DbUpdateException ex) when (ex.InnerException is PostgresException {SqlState: PostgresErrorCodes.UniqueViolation})
         // the inner error is a PostgreSQL error with code...
         {
-            return false;
+            return null; // the unique index refused the email
         }
     
     }
@@ -82,5 +90,95 @@ public class UserService
         user.LastLoginAt = DateTime.UtcNow;
         await _context.SaveChangesAsync();
         return;
+    }
+
+
+    // all users for the table: sorted
+    public async Task<List<User>> GetAllAsync()
+    {
+        return await _context.Users
+            .AsNoTracking() // only reading 
+            .OrderBy(u => u.LastLoginAt == null) // false (has logged in) comes before true
+            .ThenByDescending(u => u.LastLoginAt) // then newest login first 
+            .ToListAsync();
+    }
+
+
+    // toolbar actions
+    // each one is a single SQL statement (nothign loaded first) and returns hwo many rows changed
+
+    // update users set status = blocked where id in ()
+    public async Task<int> BlockAsync(int[] ids)
+    {
+        return await _context.Users
+            .Where(u => ids.Contains(u.Id)) // only the tickedusers ("Id" IN ())
+            .ExecuteUpdateAsync(s => s.SetProperty(u => u.Status, UserStatus.Blocked)); // set status = blocked
+
+    }
+
+    // unblock = back to waht they were before being blocked
+    // ConfirmationToken == null -> they already clicked the e-mail link -> Active
+    // ConfirmationToken != null -> still waiting for that click -> Unverified
+    // (Piece 8 fills the token at registration and clears it on confirmation.
+    // Right now every token is null, so today unblcoked users become Active)
+    public async Task<int> UnblockAsync(int[] ids)
+    {
+        int nowActive = await _context.Users
+            .Where(u => ids.Contains(u.Id) && u.Status == UserStatus.Blocked && u.ConfirmationToken == null)
+            .ExecuteUpdateAsync(s => s.SetProperty(u => u.Status, UserStatus.Active));
+
+        int nowUnverified = await _context.Users
+            .Where(u => ids.Contains(u.Id) && u.Status == UserStatus.Blocked && u.ConfirmationToken != null)
+            .ExecuteUpdateAsync(s => s.SetProperty(u => u.Status, UserStatus.Unverified));
+            
+        return nowActive + nowUnverified;
+    }
+
+
+    // delete from "Users" where Id in (): really removes the rows
+    public async Task<int> DeleteAsync(int[] ids)
+    {
+        return await _context.Users
+            .Where(u => ids.Contains(u.Id))
+            .ExecuteDeleteAsync();
+    }
+
+
+    // Delete from users where id status = unverified: all unverified users, ticked or not
+    public async Task<int> DeleteUnverifiedAsync()
+    {
+        return await _context.Users
+            .Where(u => u.Status == UserStatus.Unverified)
+            .ExecuteDeleteAsync();
+    }
+
+
+    // true = this user still exists and is not blocked. asked on every requrest
+    public async Task<bool> ExistsAndNotBlockedAsync(int id)
+    {
+        return await _context.Users.AnyAsync(u => u.Id == id && u.Status != UserStatus.Blocked);
+    }
+
+
+    // runs when someone opens the confirmation link
+    // true = confrimed now; false = wrong, missing or alredy used token
+    public async Task<bool> ConfirmAsync(string? token)
+    {
+        // no token in the link at all -> stop here
+        if (string.IsNullOrEmpty(token)) return false;
+
+        // find the owner of this token
+        var user = await _context.Users.FirstOrDefaultAsync(u => u.ConfirmationToken == token);
+        if (user is null) return false; // nobody has this token
+
+        user.ConfirmationToken = null; // the link works only once
+
+        // unverified -> active. blcoked stays blocked
+        if (user.Status == UserStatus.Unverified)
+        {
+            user.Status = UserStatus.Active;
+        }
+        await _context.SaveChangesAsync();
+        return true;
     }
 }

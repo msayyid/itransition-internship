@@ -7,6 +7,7 @@ using usersapp.Enums;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Mvc.ViewFeatures;
 namespace usersapp.Controllers;
 
 // MVC controller: "Controller" (not ControllerBase) because it returns pages
@@ -15,11 +16,14 @@ namespace usersapp.Controllers;
 public class AccountController : Controller
 {
     private readonly UserService _service;
+    private readonly ILogger<AccountController> _logger;
 
     // constructor 
-    public AccountController(UserService service)
+    public AccountController(UserService service, ILogger<AccountController> logger)
     {
         _service = service;
+        _logger = logger;
+
     }
 
 
@@ -50,6 +54,7 @@ public class AccountController : Controller
             // ModelState.AddModelError(nameof(model.Email), "this e-mail is already registered");
             return View(model); // the same form again, refilled, with red messages
         }
+        /*
         bool registered = await _service.RegisterAsync(model.Name, model.Email, model.Password);
 
 
@@ -67,7 +72,33 @@ public class AccountController : Controller
         // TempData survives exactly one redirect: you set it, the browser goes to the new page
         // that page reads it, and it's gone. ViewData wouldn't survive the redirect
         TempData["Message"] = "Registration successful! Please check your e-mail to confirm your account";
-        return RedirectToAction("Index", "Home");  // later -> login page
+        // return RedirectToAction("Index", "Home");  // later -> login page
+        return RedirectToAction("Login"); // back to the login page
+        */
+        string? token = await _service.RegisterAsync(model.Name, model.Email, model.Password);
+        if (token is null) // null = the unique index refused the email
+        {
+            ModelState.AddModelError(nameof(model.Email), "This e-mail is alredy registered");
+            return View(model);
+        }
+
+        // // the full confirmation link
+        // string? link = Url.Action(nameof(Confirm), "Account", new { token }, Request.Scheme);
+
+        // // the "e-mail" is just a line in the terminal for now
+        // _logger.LogInformation("Confirmation link for {Email}: {link}", model.Email, link);
+
+        // TempData["Message"] = "Registration successful! Please check your e-mail to confirm your account.";
+        // return RedirectToAction(nameof(Login));
+
+        // the confirmation link
+        string? link = Url.Action(nameof(Confirm), "Account", new {token});
+        // print in the terminal
+        _logger.LogInformation("Confirmation link for {Email}: {link}", model.Email, link);
+
+        TempData["Message"] = "Registration successful! You can sign in now";
+        TempData["ConfirmLink"] = link;
+        return RedirectToAction(nameof(Login));
     }
 
 
@@ -127,8 +158,37 @@ public class AccountController : Controller
         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
 
         TempData["Message"] = $"Welcome, {user.Name}!";
-        return RedirectToAction("Index", "Home"); // later the users table
+        // return RedirectToAction("Index", "Home"); // later the users table
+        return RedirectToAction("Index", "Users");
 
+    }
+
+
+    // logout POST
+    // POST /Account/Logout: take the wristband away
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Logout()
+    {
+        // deletes the .AspNetCore.Cookies cookie (tells the browser to throw it away)
+        await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+        return RedirectToAction("Login"); // back to sign in page
+    }
+
+
+    // confirm action
+    // GET /acoutn/confirm?token=...: the page tehe confirmation link sends
+    // GET because clicking a link can ONLY send a GET; it's safe because the token itself is a secret proof
+    [HttpGet]
+    public async Task<IActionResult> Confirm(string? token)
+    {
+        bool confirmed = await _service.ConfirmAsync(token);
+        TempData["Message"] = confirmed
+            ? "Your e-mail is confirmed. Thank you!"
+            : "This confirmation link is invalid or has already been used.";
+
+        // logged in -> the table; logged out -> [Authorize] -> login page
+        return RedirectToAction("Index", "Users");
     }
 }
 

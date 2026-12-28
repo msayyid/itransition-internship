@@ -4,6 +4,8 @@ using usersapp.Data;
 using usersapp.Models;
 using usersapp.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authentication;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -32,6 +34,27 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     .AddCookie(options =>
     {
         options.LoginPath = "/Account/Login"; // [Authorize] pages send visitors without a wristband here
+
+        // runs every time a reqeust arrives with our cookie: " is this wristband still valid?"
+        options.Events = new CookieAuthenticationEvents
+        {
+            OnValidatePrincipal = async context =>
+            {
+                // the user's id, from wristband
+                var idText = context.Principal?.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+                // context.Principal = the person rebuilt from the cookie
+
+                // user service is scoped (one per request), so we ask TTHIS request toolbox for it
+                var userService = context.HttpContext.RequestServices.GetRequiredService<UserService>();
+
+                // no valid id, or the user was deleted/blocked -> take the wristband away
+                if (!int.TryParse(idText, out int id) || !await userService.ExistsAndNotBlockedAsync(id))
+                {
+                    context.RejectPrincipal(); // this request now counts as "not logged in"
+                    await context.HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme); // delete the cookie
+                }
+            }
+        };
     });
 var app = builder.Build();
 
@@ -57,7 +80,7 @@ app.MapStaticAssets(); // files from wwwroot: css, js, Bootstrap
 // the default route: /Account/Login -> AccountController.Login(); nothing typed -> Home/Index
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+    pattern: "{controller=Users}/{action=Index}/{id?}")
     .WithStaticAssets();
 
 

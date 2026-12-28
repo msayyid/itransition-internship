@@ -1,0 +1,96 @@
+@model List<User>
+@{ ViewData["Title"] = "Users"; }
+
+<h1 class="h4 mb-3">User management</h1>
+
+@* ONE form around the toolbar AND the table: the ticked boxes travel with whichever button is pressed *@
+<form asp-controller="Users" asp-action="Block" method="post">
+
+    @* the toolbar: always visible; its buttons are only enabled/disabled, never hidden *@
+    <div class="d-flex gap-2 mb-2" role="toolbar" aria-label="User actions">
+        @* asp-action on a button = "send the form to THIS action" (becomes formaction="/Users/Block") *@
+        @* title = the tooltip text; aria-label = what a screen reader says for an icon-only button *@
+        <button type="submit" asp-action="Block" class="btn btn-outline-danger needs-selection"
+                title="Block selected users">
+            <i class="bi bi-lock-fill"></i> Block
+        </button>
+        <button type="submit" asp-action="Unblock" class="btn btn-outline-secondary needs-selection"
+                title="Unblock selected users" aria-label="Unblock">
+            <i class="bi bi-unlock-fill"></i>
+        </button>
+        <button type="submit" asp-action="Delete" class="btn btn-outline-danger needs-selection"
+                title="Delete selected users" aria-label="Delete">
+            <i class="bi bi-trash-fill"></i>
+        </button>
+        @* no "needs-selection": this one works on ALL unverified users, so it's always enabled *@
+        <button type="submit" asp-action="DeleteUnverified" class="btn btn-outline-danger"
+                title="Delete all unverified users" aria-label="Delete unverified">
+            <i class="bi bi-person-x-fill"></i>
+        </button>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    @* header checkbox: NO name, so it's never sent; it only ticks the others (6b) *@
+                    <th style="width: 3rem">
+                        <input type="checkbox" class="form-check-input" id="selectAll" aria-label="Select all" />
+                    </th>
+                    <th>Name</th>
+                    <th>E-mail</th>
+                    <th>Last login</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model)
+                {
+                    <tr>
+                        @* name="ids", value = this user's Id: every ticked box is sent as ids=... *@
+                        <td>
+                            <input type="checkbox" class="form-check-input row-check"
+                                   name="ids" value="@user.Id" aria-label="Select @user.Name" />
+                        </td>
+                        <td>@user.Name</td>
+                        <td>@user.Email</td>
+                        <td>@(user.LastLoginAt?.ToString("dd MMM yyyy, HH:mm") ?? "Never")</td>
+                        <td>@user.Status</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</form>
+
+
+@section Scripts {
+<script>
+    const selectAll = document.getElementById("selectAll");                // the header checkbox
+    const rowChecks = document.querySelectorAll(".row-check");             // every row's checkbox
+    const needSelection = document.querySelectorAll(".needs-selection");   // Block, Unblock, Delete
+
+    // keeps the buttons and the header checkbox in step with what's ticked
+    function updateToolbar() { // make the screen match the ticks
+        const checkedCount = document.querySelectorAll(".row-check:checked").length;
+
+        // nothing ticked -> Block/Unblock/Delete greyed out
+        needSelection.forEach(btn => btn.disabled = checkedCount === 0);
+
+        // header: ticked if ALL rows are ticked; a dash ("indeterminate") if only SOME are
+        selectAll.checked = checkedCount > 0 && checkedCount === rowChecks.length;
+        selectAll.indeterminate = checkedCount > 0 && checkedCount < rowChecks.length;
+    }
+
+    // header clicked -> copy its state to every row
+    selectAll.addEventListener("change", () => {
+        rowChecks.forEach(cb => cb.checked = selectAll.checked);
+        updateToolbar();
+    });
+
+    // any row clicked -> recount
+    rowChecks.forEach(cb => cb.addEventListener("change", updateToolbar));
+
+    updateToolbar(); // once on page load: nothing ticked, so the buttons start disabled
+</script>
+}
