@@ -5,6 +5,17 @@
     <div class="col-md-6 col-lg-4">
         <h1 class="h3 mb-4">Create an account</h1>
 
+        @* ViewData lives for this one page. 
+            ViewData - show the page right away
+            TempData - when you redirect
+        *@
+        @if (ViewData["Info"] is string info)
+        {
+            <div class="alert alert-info">
+                @info <a asp-action="Login" class="alert-link">Sign in instead?</a>
+            </div>
+        }
+
         <form asp-action="Register" method="post"> <!-- the form is sent as a POST to /Account/Register-->
             <div class="mb-3">
                 <label asp-for="Name" class="form-labels"></label>

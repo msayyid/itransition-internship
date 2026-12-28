@@ -1,13 +1,11 @@
 
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using usersapp.Models;
 using usersapp.Services;
 using usersapp.Enums;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Mvc.ViewFeatures;
 namespace usersapp.Controllers;
 
 // MVC controller: "Controller" (not ControllerBase) because it returns pages
@@ -51,45 +49,17 @@ public class AccountController : Controller
         // the [Required]/[EmailAddress] rules, checked on the server
         if (!ModelState.IsValid)
         {
-            // ModelState.AddModelError(nameof(model.Email), "this e-mail is already registered");
             return View(model); // the same form again, refilled, with red messages
         }
-        /*
-        bool registered = await _service.RegisterAsync(model.Name, model.Email, model.Password);
-
-
-        // Content() = plain text answer; temporary
-        // return Content(registered ? "Saved!" : "E-mail already registered");
-
-        if (!registered) // fasle = the database's unique index refused this e-mail
-        {
-            // key "Email" -> the message appears under the email box
-            ModelState.AddModelError(nameof(model.Email), "This e-mail is already registered.");
-            return View(model); // back to the form, red message under the email. STOP here
-
-        }
-        // real message
-        // TempData survives exactly one redirect: you set it, the browser goes to the new page
-        // that page reads it, and it's gone. ViewData wouldn't survive the redirect
-        TempData["Message"] = "Registration successful! Please check your e-mail to confirm your account";
-        // return RedirectToAction("Index", "Home");  // later -> login page
-        return RedirectToAction("Login"); // back to the login page
-        */
+        
         string? token = await _service.RegisterAsync(model.Name, model.Email, model.Password);
         if (token is null) // null = the unique index refused the email
         {
-            ModelState.AddModelError(nameof(model.Email), "This e-mail is alredy registered");
+            // ModelState.AddModelError(nameof(model.Email), "This e-mail is alread registered");
+            ViewData["Info"] = "This email is already registered.";
             return View(model);
         }
 
-        // // the full confirmation link
-        // string? link = Url.Action(nameof(Confirm), "Account", new { token }, Request.Scheme);
-
-        // // the "e-mail" is just a line in the terminal for now
-        // _logger.LogInformation("Confirmation link for {Email}: {link}", model.Email, link);
-
-        // TempData["Message"] = "Registration successful! Please check your e-mail to confirm your account.";
-        // return RedirectToAction(nameof(Login));
 
         // the confirmation link
         string? link = Url.Action(nameof(Confirm), "Account", new {token});
@@ -103,6 +73,7 @@ public class AccountController : Controller
 
 
     // GET login
+    [HttpGet]
     public IActionResult Login()
     {
         return View(); // take us to login page
@@ -126,7 +97,7 @@ public class AccountController : Controller
 
         if (user.Status == UserStatus.Blocked)
         {
-            ModelState.AddModelError("", "Your account is blocked");
+            ModelState.AddModelError("", "Your account is blocked.");
             return View(model);
         }
 
@@ -137,7 +108,7 @@ public class AccountController : Controller
         // what the wristband says about this user (claims)
         // one line printed on the wristband
         // each Claim = (type, value); values are always text, hence Id.ToString().
-        var claims = new List<Claim> // ??
+        var claims = new List<Claim> 
         {
             new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()), // the user's id
             new Claim(ClaimTypes.Name, user.Name),
@@ -186,6 +157,8 @@ public class AccountController : Controller
         TempData["Message"] = confirmed
             ? "Your e-mail is confirmed. Thank you!"
             : "This confirmation link is invalid or has already been used.";
+
+        TempData["MessageType"] = confirmed ? "success" : "danger";
 
         // logged in -> the table; logged out -> [Authorize] -> login page
         return RedirectToAction("Index", "Users");

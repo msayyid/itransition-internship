@@ -73,6 +73,8 @@ public class UsersController : Controller
         TempData["Message"] = count == 0
             ? "There are no unverified users to delete."
             : $"{UserCount(count)} deleted (all unverified)";
+
+        TempData["MessageType"] = count == 0 ? "info" : "success"; // blue if nothing to delete
         return RedirectToAction(nameof(Index));
     }
 
@@ -80,6 +82,7 @@ public class UsersController : Controller
     private IActionResult NothingSelected()
     {
         TempData["Message"] = "Select at least one user first";
+        TempData["MessageType"] = "warning";
         return RedirectToAction(nameof(Index));
     }
 

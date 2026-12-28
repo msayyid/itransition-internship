@@ -14,22 +14,22 @@
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">usersapp</a>
+                <a class="navbar-brand" asp-area="" asp-controller="Users" asp-action="Index">usersapp</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+                    @* <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
-                    </ul>
+                    </ul> *@
                     @* right side of the navbar: changes depending on whether there is a wristband *@
-                    <ul class="navbar-nav align-items-center">
+                    <ul class="navbar-nav ms-auto align-items-center">
                         @if (User.Identity?.IsAuthenticated == true)@* "User" = the person rebuilt from the cookie *@
                             {
                                 <li class="nav-item">
@@ -56,7 +56,9 @@
         <main role="main" class="pb-3">
             @if (TempData["Message"] is string message)
                 {
-                    <div class="alert alert-success">
+                    // green (success)
+                    var type = TempData["MessageType"] as string ?? "success";
+                    <div class="alert alert-@type">
                         @message
                         @* only right after registraion: the "click to veryify" link*@
                         @if (TempData["ConfirmLink"] is string confirmLink)
@@ -71,9 +73,9 @@
     </div>
 
     <footer class="border-top footer text-muted">
-        <div class="container">
+        @* <div class="container">
             &copy; 2026 - usersapp - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
+        </div> *@
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

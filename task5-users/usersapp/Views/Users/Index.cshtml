@@ -54,8 +54,22 @@
                         </td>
                         <td>@user.Name</td>
                         <td>@user.Email</td>
-                        <td>@(user.LastLoginAt?.ToString("dd MMM yyyy, HH:mm") ?? "Never")</td>
-                        <td>@user.Status</td>
+                        @* <td>@(user.LastLoginAt?.ToString("dd MMM yyyy, HH:mm") ?? "Never")</td> *@
+                        @* better looking time *@
+                        <td title="@(user.LastLoginAt?.ToString("dd MMM yyyy, HH:mm 'UTC'"))">
+                            @(user.LastLoginAt?.Humanize() ?? "Never")
+                        </td>
+                        @* <td>@user.Status</td> *@
+                        @{
+                                // pick a bootstrap colour for each status
+                                var badge = user.Status switch
+                                {
+                                    UserStatus.Active => "text-bg-success", // green
+                                    UserStatus.Blocked => "text-bg-danger", // red
+                                    _ => "text-bg-secondary" // grey
+                                };
+                        }
+                        <td><span class="badge @badge">@user.Status</span></td>
                     </tr>
                 }
             </tbody>
