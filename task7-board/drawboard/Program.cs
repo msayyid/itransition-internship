@@ -44,4 +44,29 @@ app.MapGet("/api/health", () => "ok");
 //  it waits the count and returns the int; ASP.NET sends it to the browser as JSON: 0
 app.MapGet("/api/boards/count", async (BoardService boards) => await boards.CountAsync());
 
+
+// GET /api/boards -> the lobby's list as JSON array
+app.MapGet("/api/boards", async (BoardService boards) => await boards.GetAllAsync());
+
+// GET /api/boards/{id} -> one board Ok() or NotFound()
+app.MapGet("/api/boards/{id}", async (Guid id, BoardService boards) =>
+{
+    var board = await boards.GetAsync(id);
+    return board is null ? Results.NotFound() : Results.Ok(board);
+});
+
+// POST api/boards body {name: ..., createdBy: ...} -> 201 created + the new board
+app.MapPost("/api/boards", async (CreateBoardRequest request, BoardService boards) =>
+{
+    if (string.IsNullOrWhiteSpace(request.Name) || request.Name.Trim().Length > 60)
+        return Results.BadRequest(new {error = "Board name must be 1-60 characater"});
+
+    if (string.IsNullOrWhiteSpace(request.CreatedBy) || request.CreatedBy.Trim().Length > 30)
+        return Results.BadRequest(new {error = "Nickname must be 1-30 characters."});
+
+    var board = await boards.CreateAsync(request.Name, request.CreatedBy);
+    return Results.Created($"/boards/{board.Id}", board); // 201 + "the new board lives at /boards/{id}"
+});
+
+
 app.Run();
