@@ -17,6 +17,8 @@ public class BoardService
     // how many boards exist
     public async Task<int> CountAsync()
     {
-        return await _context.Boards.CountAsync(); // no idea what happened in here?? like why are we callign the method inside the method itself
+        // EF's method ( a different one that happends to have the same name):
+        // _context.Boards.CountAsync() -> select COUNT(*) from boards;
+        return await _context.Boards.CountAsync();
     }
 }

@@ -10,19 +10,24 @@
 <body class="p-4">
     <h1 class="h3">Drawboard</h1>
     <p class="text-secondary">Hello, world! The app is alive.</p>
+    <!-- "..." are placeholders; the script below replaces them -->
     <p>Server says: <strong id="health">...</strong></p>
     <p>Boards in the database: <strong id="boards">...</strong></p>
 
     <script>
+        // layer 2 ( the C# server)
         // a relative address ("/api/health", no localhost)
-        fetch("api/health")
+        fetch("/api/health")
             .then(response => response.text())
             .then(text => document.getElementById("health").textContent = text);
 
+
+        // layer 3 (the database): the server counts rows in Neon and answers with JSON
         // the database layer: the server counts the rows and answers with a JSON number
         fetch("/api/boards/count")
-            .then(response => response.json())
-            .then(count => document.getElementById("boards").textContent = count); // what happened in here???
+            .then(response => response.json()) // turn the JSON text "0" into a real JS number 0
+            // when the number is ready call it count, find id="boards" and replace its content with count
+            .then(count => document.getElementById("boards").textContent = count); // put it into <strong id="boards">
     </script>
 </body>
 </html>
