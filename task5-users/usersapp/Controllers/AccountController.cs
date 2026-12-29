@@ -53,6 +53,8 @@ public class AccountController : Controller
         }
         
         string? token = await _service.RegisterAsync(model.Name, model.Email, model.Password);
+        
+        // DUPLICAT EMAIL CATCH
         if (token is null) // null = the unique index refused the email
         {
             // ModelState.AddModelError(nameof(model.Email), "This e-mail is alread registered");

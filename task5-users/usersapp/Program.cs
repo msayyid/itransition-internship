@@ -20,7 +20,8 @@ builder.Services.AddControllersWithViews(); // mvc: controllers + Razor views
 // GetConnectionString("DefaultConnection") reads the address + login
 // (from user-secrets on my Mac, from an environment on Render)
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"),
+        npgsql => npgsql.EnableRetryOnFailure())); // a dropped connection (e.g. Neon waking up) -> try again instead of crashing
 
 // register UserService with DI
 builder.Services.AddScoped<UserService>();

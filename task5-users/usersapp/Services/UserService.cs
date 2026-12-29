@@ -54,9 +54,10 @@ public class UserService
             // return true;
             return newUser.ConfirmationToken;
         }
+        // CATCH DUPLICATE EMAILS
         // if saving failed; when () -> but only if this condition is true. Otherwise let the error crash, so real bugs stay visible
         catch (DbUpdateException ex) when (ex.InnerException is PostgresException {SqlState: PostgresErrorCodes.UniqueViolation})
-        // the inner error is a PostgreSQL error with code...
+
         {
             return null; // the unique index refused the email
         }
