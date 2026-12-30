@@ -15,14 +15,6 @@ public class BoardService
         // receive app db context via DI
     }
 
-    // how many boards exist
-    public async Task<int> CountAsync()
-    {
-        // EF's method ( a different one that happends to have the same name):
-        // _context.Boards.CountAsync() -> select COUNT(*) from boards;
-        return await _context.Boards.CountAsync();
-    }
-
     // all boards for the lobby, most recently edited first
     public async Task<List<Board>> GetAllAsync()
     {

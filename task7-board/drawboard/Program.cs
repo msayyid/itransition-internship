@@ -38,13 +38,6 @@ app.MapGet("/api/health", () => "ok");
 
 // minimal api: DI hands BoardService straight to the handler's PARAMETER (no controller, no constructor)
 
-// GET /api/boards/count:
-//  the HANDLER is the little function after the address: async (BoardService boards) => ...
-//  ASP.NET sees it and needs a BoardService -> asks DI for one -> passes it in as "boards"
-//  it waits the count and returns the int; ASP.NET sends it to the browser as JSON: 0
-app.MapGet("/api/boards/count", async (BoardService boards) => await boards.CountAsync());
-
-
 // GET /api/boards -> the lobby's list as JSON array
 app.MapGet("/api/boards", async (BoardService boards) => await boards.GetAllAsync());
 
@@ -67,6 +60,15 @@ app.MapPost("/api/boards", async (CreateBoardRequest request, BoardService board
     var board = await boards.CreateAsync(request.Name, request.CreatedBy);
     return Results.Created($"/boards/{board.Id}", board); // 201 + "the new board lives at /boards/{id}"
 });
+
+
+// GET /boards/{id} -> the board page; a typed or shared link opens directly 
+// WebRootPath = teh full path of the wwwroot folder
+app.MapGet("/boards/{id:guid}", () =>
+    Results.File(Path.Combine(app.Environment.WebRootPath, "board.html"), "text/html")); // no idea what we did in here???
+
+
+
 
 
 app.Run();
