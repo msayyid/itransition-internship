@@ -33,27 +33,28 @@
         <!-- shown only when there are no boards -->
         <p id="emptyState" class="text-secondary d-none">No boards yet. Create the first one.</p>
 
-        <!-- the board cards go here -->
+        <!-- empty container - the board cards go here -->
         <div id="boardGrid" class="row g-3"></div>
     </main>
 
     <!-- one card's BLUEPRINT: not shown; JavaScript copies it once per board -->
     <template id="boardCardTemplate">
         <div class="col-12 col-sm-6 col-lg-4">
-            <a class="card h-100 text-decoration-none text-body board-link">
+            <a class="card h-100 text-decoration-none text-body board-link"> <!-- link -->
                 <div class="card-body">
-                    <h2 class="h6 card-title board-name"></h2>
+                    <h2 class="h6 card-title board-name"></h2> <!-- name -->
                     <p class="card-text small text-secondary mb-0">
-                        by <span class="board-author"></span> · edited <span class="board-updated"></span>
+                        by <span class="board-author"></span> · edited <span class="board-updated"></span> <!-- board author, board-updated -->
                     </p>
                 </div>
             </a>
         </div>
     </template>
 
-    <!-- the nickname dialog: no accounts, just a name others will see -->
+    <!-- the nickname dialog: no accounts, just a name others will see (hidden) -->
     <div class="modal" id="nickModal" tabindex="-1" aria-labelledby="nickTitle">
         <div class="modal-dialog modal-dialog-centered">
+            <!-- the form in the dialog -->
             <form class="modal-content" id="nickForm">
                 <div class="modal-header">
                     <h2 class="modal-title h5" id="nickTitle">Choose a nickname</h2>
@@ -71,7 +72,7 @@
     </div>
 
     <!-- Bootstrap's JavaScript (needed for the dialog), then OUR script; "/" = from the site root -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="/js/lobby.js"></script>
-</body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script> <!-- creates the global "bootstrap" object -->
+    <script src="/js/lobby.js"></script> <!-- the code can now use bootstrap.modal-->
+</body> 
 </html>
